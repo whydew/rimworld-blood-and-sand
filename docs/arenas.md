@@ -49,3 +49,19 @@ A block of marble walls marks the center of the granite diamond. It breaks the o
 ### Crown of Noon (capital, 69 x 65, 336 seats)
 
 A gold-edged eight-point star sits within silver and slate rings. Four pavilions anchor the corners beyond the marble colonnades. The long central avenue gives a clear view from one end to the other. The colonnades offer partial cover for teams circling the gold center.
+
+## Colony
+
+All three colony layouts use wooden dining chairs. A central aisle divides each bank of seats. `d` marks the decking and `t` marks torch lamps, which burn without a power grid.
+
+### Barn Pit (31 x 25, 120 seats)
+
+A five-cell square of straw matting (`m`) lies between the teams on a packed dirt floor. With only two empty cells behind each formation, fighters have little room to retreat before they hit the log wall.
+
+### Mason's Yard (39 x 33, 120 seats)
+
+Four granite screens frame a slate diamond (`o`) set into sandstone flagstones. The straight route crosses the open center. The gaps beyond the screens let fighters circle out of sight along the north and south walls.
+
+### Night Shift (47 x 37, 136 seats)
+
+Metal strips cross the concrete floor and trace a diamond at the center. Four L-shaped steel barricades (`b`) give cover on the flanks, leaving the long central lane exposed.
