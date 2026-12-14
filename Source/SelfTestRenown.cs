@@ -71,6 +71,7 @@ namespace BloodAndSand
                 GenSpawn.Spawn(raider, cell, Home);
                 raiders.Add(raider);
             }
+            bool InRange(Pawn r) => r.Spawned && !r.Dead && (Home.dangerWatcher.DangerRating == StoryDanger.High || r.Position.InHorDistOf(hero.Position, Renown.FacingRangeCells));
             LordMaker.MakeNewLord(enemyFaction, new LordJob_AssaultColony(enemyFaction, canKidnap: false, canTimeoutOrFlee: false, canSteal: false), Home, raiders);
 
             FastForward();
@@ -79,7 +80,7 @@ namespace BloodAndSand
             yield return () =>
                 (Home.dangerWatcher.DangerRating != StoryDanger.None
                  && TryGetMoodThought(ally, BS_RenownDefOf.BS_FightingBesideLegend, out _)
-                 && raiders.Where(r => r.Spawned && !r.Dead).All(r => TryGetMoodThought(r, BS_RenownDefOf.BS_FacingRenownedGladiator, out _)))
+                 && raiders.Where(InRange).All(r => TryGetMoodThought(r, BS_RenownDefOf.BS_FacingRenownedGladiator, out _)))
                 || Find.TickManager.TicksGame >= combatDeadline;
 
             SelfTest.Info($"combat check after {Find.TickManager.TicksGame - startTicks} ticks, danger={Home.dangerWatcher.DangerRating}");
@@ -92,7 +93,8 @@ namespace BloodAndSand
             SelfTest.Check(Home.dangerWatcher.DangerRating != StoryDanger.None, "home map has an active threat during raid");
             SelfTest.Check(TryGetMoodThought(ally, BS_RenownDefOf.BS_FightingBesideLegend, out float allyBuff) && allyBuff == 15f,
                 $"ally gets +15 Fighting beside a legend (got {allyBuff})");
-            List<Pawn> livingRaiders = raiders.Where(r => r.Spawned && !r.Dead).ToList();
+            // Below high danger only raiders within FacingRangeCells of the hero feel it (see ThoughtWorker_FacingRenowned).
+            List<Pawn> livingRaiders = raiders.Where(InRange).ToList();
             SelfTest.Check(livingRaiders.Count > 0 && livingRaiders.All(r => TryGetMoodThought(r, BS_RenownDefOf.BS_FacingRenownedGladiator, out float debuff) && debuff == -15f),
                 "hostile raiders get -15 Facing a renowned gladiator");
             SelfTest.Check(!TryGetMoodThought(hero, BS_RenownDefOf.BS_FightingBesideLegend, out _)
