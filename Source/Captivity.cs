@@ -40,7 +40,7 @@ namespace BloodAndSand
         public static readonly IntRange TicksBetweenBouts = new IntRange(GenDate.TicksPerDay / 2, GenDate.TicksPerDay * 2);
         public static readonly IntRange TicksBetweenLooters = new IntRange(GenDate.TicksPerDay * 3, GenDate.TicksPerDay * 6);
         private const int CheckInterval = 250;
-        private const int MaxCaptiveTeam = 5;
+        public const int MaxCaptiveTeam = 5;
 
         public List<Captive> captives = new List<Captive>();
         public Dictionary<int, int> nextBoutTick = new Dictionary<int, int>();
@@ -67,11 +67,12 @@ namespace BloodAndSand
         /// <summary>Takes a pawn (already off any map) into captivity at <paramref name="captor"/>.</summary>
         public void Take(Pawn pawn, Settlement captor, bool sendLetter = true)
         {
+            // Registered first, so the pawn is already held (not "free") when it passes to the world.
+            if (Of(pawn) == null) captives.Add(new Captive { pawn = pawn, captor = captor, winsNeeded = WinsNeededRange.RandomInRange });
             if (pawn.Spawned) pawn.DeSpawn();
             if (!Find.WorldPawns.Contains(pawn)) Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.KeepForever);
             Gladiators.HealFully(pawn);
             Gladiators.TendAll(pawn);
-            if (Of(pawn) == null) captives.Add(new Captive { pawn = pawn, captor = captor, winsNeeded = WinsNeededRange.RandomInRange });
             int id = captor.ID;
             if (!nextBoutTick.ContainsKey(id)) nextBoutTick[id] = Find.TickManager.TicksGame + TicksBetweenBouts.RandomInRange;
             if (sendLetter)
@@ -220,6 +221,20 @@ namespace BloodAndSand
             if (captor == null || !Rand.Chance(Captivity.RaidKidnapToArenaChance)) return;
             ___faction.kidnapped.RemoveKidnappedPawn(pawn);
             Captivity.Get.Take(pawn, captor);
+        }
+    }
+
+    /// <summary>
+    /// A captive waits off-map as a world pawn. Vanilla treats a "free" player world pawn as lost: it hands it a
+    /// random faction (Pawn.Notify_PassedToWorld) and may reuse it for other factions' pawns. Captives are held
+    /// by their captor, so they count as kidnapped.
+    /// </summary>
+    [HarmonyPatch(typeof(WorldPawns), nameof(WorldPawns.GetSituation))]
+    public static class Patch_WorldPawns_CaptivesAreHeld
+    {
+        public static void Postfix(Pawn p, ref WorldPawnSituation __result)
+        {
+            if (__result == WorldPawnSituation.Free && Find.World?.GetComponent<Captivity>()?.Of(p) != null) __result = WorldPawnSituation.Kidnapped;
         }
     }
 

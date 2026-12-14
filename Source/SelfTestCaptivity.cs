@@ -62,6 +62,8 @@ namespace BloodAndSand
             if (!SelfTest.Check(arena != null, "a hostile faction with an arena exists")) yield break;
             Faction raiders = arena.Host;
             Map home = Home;
+            // Forced bouts take at most MaxCaptiveTeam fighters; keep the colony that small so one bout frees everyone.
+            foreach (Pawn extra in home.mapPawns.FreeColonistsSpawned.Skip(Captivity.MaxCaptiveTeam).ToList()) extra.Destroy();
             List<Pawn> colonists = home.mapPawns.FreeColonistsSpawned.ToList();
             var raid = new List<Pawn>();
             for (int i = 0; i < 3; i++)
@@ -108,6 +110,8 @@ namespace BloodAndSand
             ArenaDebug.DownAll(bout.SideA); // at once: a few frames of real fighting can kill someone
             yield return () => !Find.Maps.Contains(lost);
             SelfTest.Check(colonists.All(p => Captivity.Get.Of(p) != null && !p.Dead), "after a spared loss they are still captives");
+            if (!SelfTest.Check(colonists.All(p => p.Faction == Faction.OfPlayer), "captives stay yours while they wait off-map"))
+                SelfTest.Info("after the loss: " + colonists.Select(p => $"{p.LabelShort}(faction={p.Faction?.Name}, guest={p.GuestStatus})").ToCommaList());
 
             foreach (Pawn p in colonists) Captivity.Get.Of(p).winsNeeded = Captivity.Get.Of(p).wins + 1;
             Captivity.DemandMoreFightsChance = 0f;

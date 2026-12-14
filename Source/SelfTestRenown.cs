@@ -38,7 +38,7 @@ namespace BloodAndSand
             SelfTest.Check(hero.GetInspectString().Contains("Known"), "inspect string shows Known renown");
 
             rec.wins = Renown.TopLadderMinWins;
-            rec.rating = Renown.KnownMinRating + 50f;
+            rec.rating = Math.Max(Renown.KnownMinRating, Rankings.Get.All.Max(r => r.rating)) + 50f; // top of the global ladder
             Renown.InvalidateCache();
             SelfTest.Check(Renown.LevelOf(hero) == 2, "top-3 global ladder pawn with 8+ wins has renown level 2");
 
