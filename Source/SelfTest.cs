@@ -105,7 +105,6 @@ namespace BloodAndSand
             "grand" => GrandTournament(),
             "renown" => RenownTest(),
             "allies" => AlliesScript(),
-            "allies" => AlliesScript(),
             "precept" => PreceptScript(),
             "abduction" => AbductionTest(),
             "empire" => EmpireTest(),
