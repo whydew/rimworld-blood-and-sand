@@ -101,7 +101,8 @@ namespace BloodAndSand
             "captivity" => CaptivityScript(),
             "defeat" => TotalDefeat(),
             "grand" => GrandTournament(),
-            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts())
+            "renown" => RenownTest(),
+            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts()).Concat(RenownTest())
                 .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()),
             _ => Unknown(mode),
         };

@@ -79,4 +79,7 @@
   <BS_GiftSpouse>{0} is offered {1} in marriage, and accepts.</BS_GiftSpouse>
   <BS_GiftSlave>{0} is given {1} as a slave.</BS_GiftSlave>
   <BS_GiftArtwork>{0} receives a masterpiece sculpture commemorating the win.</BS_GiftArtwork>
+  <BS_InspectRenown>Arena renown: {0}</BS_InspectRenown>
+  <BS_RenownLevel1>Known</BS_RenownLevel1>
+  <BS_RenownLevel2>Feared</BS_RenownLevel2>
 </LanguageData>
