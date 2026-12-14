@@ -6,17 +6,17 @@ Each bank of bleachers faces the pit. Tribal hosts set out wooden stools, pirate
 
 Tribal rings use `t` for torches and `o` for sand. Pirate yards use `b` for steel barricades and `s` for cloth sandbags. Imperial courts use `C` for columns, `+` for contrasting stone and `g` for gold tile. Only walls block movement completely.
 
-The capitals share a few architectural symbols. `d` marks decking, `p` a gallery column, `r` an outer wall and `h` a torch on a decorative base. The remaining lowercase symbols place terrain. Each XML legend lists the exact materials.
+All arenas use the same gallery symbols. `d` marks decking, `p` a gallery column, `r` an outer wall and `h` a torch on a decorative base. Small arenas use straw and wood for tribal aisles, metal and paving for pirate decks, and marble and slate for imperial walks. The remaining lowercase symbols place terrain. Each XML legend lists the exact materials.
 
 ## Tribal
 
 ### Dust Ring (33 x 29, 140 seats)
 
-A patch of sand marks the middle of a torchlit oval. The packed dirt has no cover, and the curved log wall leaves little room to back away at either end.
+An eye woven from straw, sandstone and slate fills the middle of the oval. Four torches on diamond-shaped wooden platforms light the stands. The packed dirt has no cover, and the curved log wall leaves little room to back away at either end.
 
 ### Split Oak (39 x 31, 156 seats)
 
-Two broad dirt bowls meet at a five-cell sandy neck. The tips of the log walls shelter fighters waiting on either side. A team can hold the neck or draw its opponents into a bowl where there is room to surround them.
+Dark oak branches tipped with straw spread across two dirt bowls. Their crowns meet at a five-cell sandy neck. The tips of the log walls shelter fighters waiting on either side. A team can hold the neck or draw its opponents into a bowl where there is room to surround them.
 
 ### Sun Lodge (capital, 65 x 61, 320 seats)
 
@@ -26,11 +26,11 @@ Sixteen rays of straw and sandstone spread from a dark slate ring. Torchlit corn
 
 ### Breaker Yard (35 x 29, 144 seats)
 
-Steel barricades and two banks of sandbags frame a straight run across the gravel. The middle offers the quickest approach and little protection. Moving north or south puts cover within reach.
+Steel barricades and two banks of sandbags frame a broken gear set into the gravel. Bands of slate and sandstone stripe the perimeter. The middle offers the quickest approach and little protection. Moving north or south puts cover within reach.
 
 ### Dogleg (39 x 33, 168 seats)
 
-Two staggered steel walls cut across the yard. Sandbags protect the turns on the winding central route. The long lanes along the north and south walls let a team bypass both turns.
+A pale switchback traces a path around two staggered steel walls. Dark stripes mark the turns and chevrons point toward the middle. Sandbags protect the turns on the winding central route. The long lanes along the north and south walls let a team bypass both turns.
 
 ### The Foundry (capital, 67 x 59, 336 seats)
 
@@ -40,11 +40,11 @@ A limestone skull fills the center, with slate eye sockets and striped sandstone
 
 ### Ivory Walk (35 x 31, 144 seats)
 
-Twin rows of marble columns flank a straight aisle edged in granite. The columns give light cover to fighters moving along the sides. The entire central aisle stays exposed.
+Twin rows of marble columns flank a straight granite aisle. A chain of marble diamonds with silver centers runs down its length. The columns give light cover to fighters moving along the sides. The entire central aisle stays exposed.
 
 ### The Seal (39 x 37, 156 seats)
 
-A block of marble walls marks the center of the granite diamond. It breaks the opening sightline and sends fighters around opposite corners, past scattered pairs of columns.
+Stepped bands of slate and granite frame a square block of marble walls. Silver inlays mark the four approaches. It breaks the opening sightline and sends fighters around opposite corners, past scattered pairs of columns.
 
 ### Crown of Noon (capital, 69 x 65, 336 seats)
 

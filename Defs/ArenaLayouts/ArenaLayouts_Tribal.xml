@@ -3,7 +3,7 @@
   <BloodAndSand.ArenaLayoutDef>
     <defName>BS_Arena_Tribal_DustRing</defName>
     <label>Dust Ring</label>
-    <description>A bare circle of packed earth with a sand mark at its heart.</description>
+    <description>A straw eye set in dark stone watches over an open oval of packed earth.</description>
     <style>Tribal</style>
     <capital>false</capital>
     <floorTerrain>PackedDirt</floorTerrain>
@@ -39,35 +39,51 @@
         <thing>Column</thing>
         <stuff>WoodLog</stuff>
       </li>
+      <li>
+        <symbol>j</symbol>
+        <terrain>TileSandstone</terrain>
+      </li>
+      <li>
+        <symbol>v</symbol>
+        <terrain>TileSlate</terrain>
+      </li>
+      <li>
+        <symbol>w</symbol>
+        <terrain>WoodPlankFloor</terrain>
+      </li>
+      <li>
+        <symbol>y</symbol>
+        <terrain>StrawMatting</terrain>
+      </li>
     </legend>
     <rows>
       <li>_________________________________</li>
       <li>________________p________________</li>
-      <li>__________p___SSdSS___p__________</li>
-      <li>__________dSSSdddddSSSd__________</li>
-      <li>________SSddddSStSSddddSS________</li>
-      <li>______SSddtSSSSSdSSSSStddSS______</li>
-      <li>______ddSSdSSS#####SSSdSSdd______</li>
-      <li>______SSSS#####...#####SSSS______</li>
-      <li>______SS###...........###SS______</li>
-      <li>______###...............###______</li>
-      <li>______#...................#______</li>
-      <li>_SdSS##...................##SSdS_</li>
-      <li>_SdSS#..........o..........#SSdS_</li>
-      <li>_dSS##.AA......ooo......BB.##SSd_</li>
-      <li>_dtd#..AA.....ooooo.....BB..#dtd_</li>
-      <li>_dSS##.AA......ooo......BB.##SSd_</li>
-      <li>_SdSS#..........o..........#SSdS_</li>
-      <li>_SdSS##...................##SSdS_</li>
-      <li>______#...................#______</li>
-      <li>______###...............###______</li>
-      <li>______SS###...........###SS______</li>
-      <li>______SSSS#####...#####SSSS______</li>
-      <li>______ddSSdSSS#####SSSdSSdd______</li>
-      <li>______SSddtSSSSSdSSSSStddSS______</li>
-      <li>________SSddddSStSSddddSS________</li>
-      <li>__________dSSSdddddSSSd__________</li>
-      <li>__________p___SSdSS___p__________</li>
+      <li>__________p___SSySS___p__________</li>
+      <li>___y______ySSSwwywwSSSy______y___</li>
+      <li>__ywy___SSydddSStSSdddySS___ywy__</li>
+      <li>_ywtwpSSddtSSSSSySSSSStddSSpwtwy_</li>
+      <li>__ywy_ddSSdSSS#####SSSdSSdd_ywy__</li>
+      <li>___y__SSSS#####...#####SSSS__y___</li>
+      <li>______SS###jyjyjwjyjyj###SS______</li>
+      <li>______###jyw....w....wyj###______</li>
+      <li>______#.....w..ooo..w.....#______</li>
+      <li>_SdSS##.ww...oovvvoo...ww.##SSdS_</li>
+      <li>_SdSS#.....oovvyjyvvoo.....#SSdS_</li>
+      <li>_dSS##.AAoovvyyjvjyyvvooBB.##SSd_</li>
+      <li>_dtd#..AAvvyyyjvvvjyyyvvBB..#dtd_</li>
+      <li>_dSS##.AAoovvyyjvjyyvvooBB.##SSd_</li>
+      <li>_SdSS#.....oovvyjyvvoo.....#SSdS_</li>
+      <li>_SdSS##.ww...oovvvoo...ww.##SSdS_</li>
+      <li>______#.....w..ooo..w.....#______</li>
+      <li>______###jyw....w....wyj###______</li>
+      <li>______SS###jyjyjwjyjyj###SS______</li>
+      <li>___y__SSSS#####...#####SSSS__y___</li>
+      <li>__ywy_ddSSdSSS#####SSSdSSdd_ywy__</li>
+      <li>_ywtwpSSddtSSSSSySSSSStddSSpwtwy_</li>
+      <li>__ywy___SSydddSStSSdddySS___ywy__</li>
+      <li>___y______ySSSwwywwSSSy______y___</li>
+      <li>__________p___SSySS___p__________</li>
       <li>________________p________________</li>
       <li>_________________________________</li>
     </rows>
@@ -75,7 +91,7 @@
   <BloodAndSand.ArenaLayoutDef>
     <defName>BS_Arena_Tribal_SplitOak</defName>
     <label>Split Oak</label>
-    <description>Two log-lined bowls meet at a narrow throat between the torches.</description>
+    <description>Two branching oaks face each other across a narrow strip of sand between the log walls.</description>
     <style>Tribal</style>
     <capital>false</capital>
     <floorTerrain>PackedDirt</floorTerrain>
@@ -111,37 +127,53 @@
         <thing>Column</thing>
         <stuff>WoodLog</stuff>
       </li>
+      <li>
+        <symbol>j</symbol>
+        <terrain>TileSandstone</terrain>
+      </li>
+      <li>
+        <symbol>v</symbol>
+        <terrain>TileSlate</terrain>
+      </li>
+      <li>
+        <symbol>w</symbol>
+        <terrain>WoodPlankFloor</terrain>
+      </li>
+      <li>
+        <symbol>y</symbol>
+        <terrain>StrawMatting</terrain>
+      </li>
     </legend>
     <rows>
       <li>_______________________________________</li>
       <li>_______p_____p___________p_____p_______</li>
-      <li>_______dSSSSSdS_________SdSSSSSd_______</li>
-      <li>______SddddddddS_______SddddddddS______</li>
-      <li>______dtSSSSStSdS_____SdStSSSSStd______</li>
-      <li>______SdSSSSSdSSdS___SdSSdSSSSSdS______</li>
-      <li>______S########SSdSpSdSS########S______</li>
-      <li>______##......##SSdddSS##......##______</li>
-      <li>_____##........##SSdSS##........##_____</li>
-      <li>____##..........##StS##..........##____</li>
-      <li>____#............##d##............#____</li>
-      <li>____#............o###o............#____</li>
-      <li>_dSS#............oo#oo............#SSd_</li>
-      <li>_dSS#.....ooo....ooooo....ooo.....#SSd_</li>
-      <li>_dSS#...AAoooo...ooooo...ooooBB...#SSd_</li>
-      <li>_dtd#...AAoooo...ooooo...ooooBB...#dtd_</li>
-      <li>_dSS#...AAoooo...ooooo...ooooBB...#SSd_</li>
-      <li>_dSS#.....ooo....ooooo....ooo.....#SSd_</li>
-      <li>_dSS#............oo#oo............#SSd_</li>
-      <li>____#............o###o............#____</li>
-      <li>____#............##d##............#____</li>
-      <li>____##..........##StS##..........##____</li>
-      <li>_____##........##SSdSS##........##_____</li>
-      <li>______##......##SSdddSS##......##______</li>
-      <li>______S########SSdSpSdSS########S______</li>
-      <li>______SdSSSSSdSSdS___SdSSdSSSSSdS______</li>
-      <li>______dtSSSSStSdS_____SdStSSSSStd______</li>
-      <li>______SddddddddS_______SddddddddS______</li>
-      <li>_______dSSSSSdS_________SdSSSSSd_______</li>
+      <li>_______ySSSSSyS_________SySSSSSy_______</li>
+      <li>___y__SywwwwwywS_______SwywwwwwyS__y___</li>
+      <li>__ywy_dtSSSSStSdS_____SdStSSSSStd_ywy__</li>
+      <li>_ywtwpSySSSSSySSdS___SdSSySSSSSySpwtwy_</li>
+      <li>__ywy_S########SSdSpSdSS########S_ywy__</li>
+      <li>___y__##......##SSdddSS##......##__y___</li>
+      <li>_____##.wwwwww.##SSdSS##.wwwwww.##_____</li>
+      <li>____##....yyy...##StS##...yyy....##____</li>
+      <li>____#..y..vj..y..##d##..y..jv..y..#____</li>
+      <li>____#yyv..vv..jy.o###o.yj..vv..vyy#____</li>
+      <li>_dSS#j.vv..vvv.yyoo#ooyy.vvv..vv.j#SSd_</li>
+      <li>_dSS#vv.vv..vvv..ooooo..vvv..vv.vv#SSd_</li>
+      <li>_dSS#.vvAAwww.jy.ooooo.yj.wwwBBvv.#SSd_</li>
+      <li>_dtd#vvvAAvvvvvyyoooooyyvvvvvBBvvv#dtd_</li>
+      <li>_dSS#.vvAAwww.jy.ooooo.yj.wwwBBvv.#SSd_</li>
+      <li>_dSS#vv.vv..vvv..ooooo..vvv..vv.vv#SSd_</li>
+      <li>_dSS#j.vv..vvv.yyoo#ooyy.vvv..vv.j#SSd_</li>
+      <li>____#yyv..vv..jy.o###o.yj..vv..vyy#____</li>
+      <li>____#..y..vj..y..##d##..y..jv..y..#____</li>
+      <li>____##....yyy...##StS##...yyy....##____</li>
+      <li>_____##.wwwwww.##SSdSS##.wwwwww.##_____</li>
+      <li>___y__##......##SSdddSS##......##__y___</li>
+      <li>__ywy_S########SSdSpSdSS########S_ywy__</li>
+      <li>_ywtwpSySSSSSySSdS___SdSSySSSSSySpwtwy_</li>
+      <li>__ywy_dtSSSSStSdS_____SdStSSSSStd_ywy__</li>
+      <li>___y__SywwwwwywS_______SwywwwwwyS__y___</li>
+      <li>_______ySSSSSyS_________SySSSSSy_______</li>
       <li>_______p_____p___________p_____p_______</li>
       <li>_______________________________________</li>
     </rows>

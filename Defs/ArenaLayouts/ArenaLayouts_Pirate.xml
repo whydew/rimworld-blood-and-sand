@@ -3,7 +3,7 @@
   <BloodAndSand.ArenaLayoutDef>
     <defName>BS_Arena_Pirate_BreakerYard</defName>
     <label>Breaker Yard</label>
-    <description>The crews left a clear run between two banks of scrap steel.</description>
+    <description>A broken gear of salvaged metal marks the gap between the barricades. Stripes warn of the steel perimeter.</description>
     <style>Pirate</style>
     <capital>false</capital>
     <floorTerrain>Gravel</floorTerrain>
@@ -47,43 +47,67 @@
         <thing>Column</thing>
         <stuff>Steel</stuff>
       </li>
+      <li>
+        <symbol>a</symbol>
+        <terrain>MetalTile</terrain>
+      </li>
+      <li>
+        <symbol>i</symbol>
+        <terrain>PavedTile</terrain>
+      </li>
+      <li>
+        <symbol>j</symbol>
+        <terrain>TileSandstone</terrain>
+      </li>
+      <li>
+        <symbol>k</symbol>
+        <terrain>FlagstoneSlate</terrain>
+      </li>
+      <li>
+        <symbol>u</symbol>
+        <terrain>TileLimestone</terrain>
+      </li>
+      <li>
+        <symbol>v</symbol>
+        <terrain>TileSlate</terrain>
+      </li>
     </legend>
     <rows>
       <li>___________________________________</li>
-      <li>___________p_____p_____p___________</li>
-      <li>_______SSSSdSSSSSdSSSSSdSSSS_______</li>
-      <li>______SdddddddddddddddddddddS______</li>
-      <li>______dSSSStSSSSStSSSSStSSSSd______</li>
-      <li>______SSSSSdSSSSSdSSSSSdSSSSS______</li>
+      <li>_______aaaapaaaaapaaaaapaaaa_______</li>
+      <li>_pkkp__SSSSiSSSSSiSSSSSiSSSS__pkkp_</li>
+      <li>_kaaa_SkkkkikkkkkikkkkkikkkkS_aaak_</li>
+      <li>_ktaa_dSSSStSSSSStSSSSStSSSSd_aatk_</li>
+      <li>_jvjv_SSSSSiSSSSSiSSSSSiSSSSS_vjvj_</li>
       <li>______S#####################S______</li>
-      <li>______##...................##______</li>
-      <li>_____##.....................##_____</li>
-      <li>____##......b.........b......##____</li>
-      <li>____#.......b..sssss..b.......#____</li>
-      <li>_dSS#.......b.........b.......#SSd_</li>
-      <li>_dSS#.......b.........b.......#SSd_</li>
-      <li>_dSS#..AA.................BB..#SSd_</li>
-      <li>_dtd#..AA.................BB..#dtd_</li>
-      <li>_dSS#..AA.................BB..#SSd_</li>
-      <li>_dSS#.......b.........b.......#SSd_</li>
-      <li>_dSS#.......b.........b.......#SSd_</li>
-      <li>____#.......b..sssss..b.......#____</li>
-      <li>____##......b.........b......##____</li>
-      <li>_____##.....................##_____</li>
-      <li>______##...................##______</li>
+      <li>______##vjjvvjjvvjvvjjvvjjv##______</li>
+      <li>_____##vjaaaaaaaaaaaaaaaaajv##_____</li>
+      <li>____##vj....b...kak...b....jv##____</li>
+      <li>____#vja..kab.ksssssk.bak..ajv#____</li>
+      <li>_dSS#jja..kabkuuaaauukbak..ajj#SSd_</li>
+      <li>_dSS#jva..kabkuuiiiuukbak..avj#SSd_</li>
+      <li>_dSS#vvAA.kakkaivvviakkak.BBvv#SSd_</li>
+      <li>_dtd#vjAA.kaaaaivvviaaaak.BBjv#dtd_</li>
+      <li>_dSS#vvAA.kakkaivvviakkak.BBvv#SSd_</li>
+      <li>_dSS#jva..kabkuuiiiuukbak..avj#SSd_</li>
+      <li>_dSS#jja..kabkuuaaauukbak..ajj#SSd_</li>
+      <li>____#vja..kab.ksssssk.bak..ajv#____</li>
+      <li>____##vj....b...kak...b....jv##____</li>
+      <li>_____##vjaaaaaaaaaaaaaaaaajv##_____</li>
+      <li>______##vjjvvjjvvjvvjjvvjjv##______</li>
       <li>______S#####################S______</li>
-      <li>______SSSSSdSSSSSdSSSSSdSSSSS______</li>
-      <li>______dSSSStSSSSStSSSSStSSSSd______</li>
-      <li>______SdddddddddddddddddddddS______</li>
-      <li>_______SSSSdSSSSSdSSSSSdSSSS_______</li>
-      <li>___________p_____p_____p___________</li>
+      <li>_jvjv_SSSSSiSSSSSiSSSSSiSSSSS_vjvj_</li>
+      <li>_ktaa_dSSSStSSSSStSSSSStSSSSd_aatk_</li>
+      <li>_kaaa_SkkkkikkkkkikkkkkikkkkS_aaak_</li>
+      <li>_pkkp__SSSSiSSSSSiSSSSSiSSSS__pkkp_</li>
+      <li>_______aaaapaaaaapaaaaapaaaa_______</li>
       <li>___________________________________</li>
     </rows>
   </BloodAndSand.ArenaLayoutDef>
   <BloodAndSand.ArenaLayoutDef>
     <defName>BS_Arena_Pirate_Dogleg</defName>
     <label>Dogleg</label>
-    <description>Staggered steel walls force a turn on the way to the other end.</description>
+    <description>Striped steel walls interrupt a painted switchback through the gravel yard.</description>
     <style>Pirate</style>
     <capital>false</capital>
     <floorTerrain>Gravel</floorTerrain>
@@ -127,40 +151,60 @@
         <thing>Column</thing>
         <stuff>Steel</stuff>
       </li>
+      <li>
+        <symbol>a</symbol>
+        <terrain>MetalTile</terrain>
+      </li>
+      <li>
+        <symbol>i</symbol>
+        <terrain>PavedTile</terrain>
+      </li>
+      <li>
+        <symbol>j</symbol>
+        <terrain>TileSandstone</terrain>
+      </li>
+      <li>
+        <symbol>k</symbol>
+        <terrain>FlagstoneSlate</terrain>
+      </li>
+      <li>
+        <symbol>v</symbol>
+        <terrain>TileSlate</terrain>
+      </li>
     </legend>
     <rows>
       <li>_______________________________________</li>
-      <li>_______p_____p_____p_____p_____p_______</li>
-      <li>_____SSdSSSSSdSSSSSdSSSSSdSSSSSdSS_____</li>
-      <li>_____ddddddddddddddddddddddddddddd_____</li>
-      <li>_____SStSSSSStSSSSStSSSSStSSSSStSS_____</li>
-      <li>_____SSdSSSSSdSSSSSdSSSSSdSSSSSdSS_____</li>
+      <li>_______p_aaaapaaaaapaaaaapaaaa_p_______</li>
+      <li>_pkkpSSiSSSSSiSSSSSiSSSSSiSSSSSiSSpkkp_</li>
+      <li>_kaaakkikkkkkikkkkkikkkkkikkkkkikkaaak_</li>
+      <li>_ktaaSStSSSSStSSSSStSSSSStSSSSStSSaatk_</li>
+      <li>_jvjvSSiSSSSSiSSSSSiSSSSSiSSSSSiSSvjvj_</li>
       <li>___#################################___</li>
-      <li>___#...............................#___</li>
-      <li>___#...............................#___</li>
-      <li>___#...............................#___</li>
-      <li>___#......b..........ss#...........#___</li>
-      <li>___#......b........b...#...........#___</li>
-      <li>___#......b........b...#...........#___</li>
-      <li>_SS#......b............#...........#SS_</li>
-      <li>_SS#...................#...........#SS_</li>
-      <li>_SS#..AA....sss#.......#.......BB..#SS_</li>
-      <li>_td#..AA.......#.......#.......BB..#dt_</li>
-      <li>_SS#..AA.......#.......#sss....BB..#SS_</li>
-      <li>_SS#...........#...................#SS_</li>
-      <li>_SS#...........#............b......#SS_</li>
-      <li>___#...........#...b........b......#___</li>
-      <li>___#...........#...b........b......#___</li>
-      <li>___#...........#ss..........b......#___</li>
-      <li>___#...............................#___</li>
-      <li>___#...............................#___</li>
-      <li>___#...............................#___</li>
+      <li>___#k.vjjvvjjvvjj.....jjvvjjvvjjv.k#___</li>
+      <li>___#k................aaaaaa.......k#___</li>
+      <li>___#ka.kkkk..........aaaaaa.kkkk.ak#___</li>
+      <li>___#ka....b..........ss#v........ak#___</li>
+      <li>___#ka....b........b..v#v........ak#___</li>
+      <li>___#ka....b........b..j#j........ak#___</li>
+      <li>_SS#ka....biiiiiiii...j#j........ak#SS_</li>
+      <li>_SS#ka..a..i......ii..v#v.....a..ak#SS_</li>
+      <li>_SS#kaAA.a.isss#j.ii..v#v....a.BBak#SS_</li>
+      <li>_td#kaAA..ai..j#j.iii.j#j..ia..BBak#dt_</li>
+      <li>_SS#kaAA.a....v#v..ii.j#sssi.a.BBak#SS_</li>
+      <li>_SS#ka..a.....v#v..ii......i..a..ak#SS_</li>
+      <li>_SS#ka........j#j...iiiiiiiib....ak#SS_</li>
+      <li>___#ka........j#j..b........b....ak#___</li>
+      <li>___#ka........v#v..b........b....ak#___</li>
+      <li>___#ka........v#ss..........b....ak#___</li>
+      <li>___#ka.kkkk.aaaaaa..........kkkk.ak#___</li>
+      <li>___#k.......aaaaaa................k#___</li>
+      <li>___#k.vjjvvjjvvjj.....jjvvjjvvjjv.k#___</li>
       <li>___#################################___</li>
-      <li>_____SSdSSSSSdSSSSSdSSSSSdSSSSSdSS_____</li>
-      <li>_____SStSSSSStSSSSStSSSSStSSSSStSS_____</li>
-      <li>_____ddddddddddddddddddddddddddddd_____</li>
-      <li>_____SSdSSSSSdSSSSSdSSSSSdSSSSSdSS_____</li>
-      <li>_______p_____p_____p_____p_____p_______</li>
+      <li>_jvjvSSiSSSSSiSSSSSiSSSSSiSSSSSiSSvjvj_</li>
+      <li>_ktaaSStSSSSStSSSSStSSSSStSSSSStSSaatk_</li>
+      <li>_kaaakkikkkkkikkkkkikkkkkikkkkkikkaaak_</li>
+      <li>_pkkpSSiSSSSSiSSSSSiSSSSSiSSSSSiSSpkkp_</li>
+      <li>_______p_aaaapaaaaapaaaaapaaaa_p_______</li>
       <li>_______________________________________</li>
     </rows>
   </BloodAndSand.ArenaLayoutDef>
