@@ -31,11 +31,30 @@ namespace BloodAndSand
 
         public ArenaStyle? Style => StyleFor(Host);
 
-        public bool IsCapital =>
-            Host != null && Find.WorldObjects.Settlements.Where(s => s.Faction == Host).OrderBy(s => s.ID).First() == Settlement;
+        /// <summary>A hostile host still lets you fight, but its fighters won't stand beside yours.</summary>
+        public bool HostFriendly => Host != null && !Host.HostileTo(Faction.OfPlayer);
+
+        // Capital status scans every settlement, so it is cached for a while; settlements change rarely.
+        private bool capitalCache;
+        private int capitalCacheTick = -1;
+        private const int CapitalCacheTicks = GenDate.TicksPerDay;
+
+        public bool IsCapital
+        {
+            get
+            {
+                int now = Find.TickManager.TicksGame;
+                if (capitalCacheTick < 0 || now - capitalCacheTick > CapitalCacheTicks || now < capitalCacheTick)
+                {
+                    capitalCache = Host != null && Find.WorldObjects.Settlements.Where(s => s.Faction == Host).OrderBy(s => s.ID).First() == Settlement;
+                    capitalCacheTick = now;
+                }
+                return capitalCache;
+            }
+        }
 
         public bool HasArena =>
-            Style != null && (IsCapital || Rand.ChanceSeeded(ArenaChance, Gen.HashCombineInt(parent.ID, 0x5A17)));
+            Style != null && (Rand.ChanceSeeded(ArenaChance, Seed(0x5A17)) || IsCapital);
 
         public ArenaLayoutDef Layout
         {
@@ -48,7 +67,7 @@ namespace BloodAndSand
                     .Where(l => l.style == style && l.capital == capital).ToList();
                 if (fits.Count == 0) fits = DefDatabase<ArenaLayoutDef>.AllDefsListForReading.Where(l => l.style == style).ToList();
                 if (fits.Count == 0) return null;
-                Rand.PushState(Gen.HashCombineInt(parent.ID, 0x1A70));
+                Rand.PushState(Seed(0x1A70));
                 try { return fits.RandomElementByWeight(l => l.commonality); }
                 finally { Rand.PopState(); }
             }
@@ -61,6 +80,8 @@ namespace BloodAndSand
             ArenaStyle.Tribal => 0.25f,
             _ => 0.1f,
         };
+
+        private int Seed(int salt) => Gen.HashCombineInt(Gen.HashCombineInt(parent.ID, Find.World.info.Seed), salt);
 
         public static ArenaStyle? StyleFor(Faction f)
         {
@@ -76,11 +97,14 @@ namespace BloodAndSand
         public static IEnumerable<WorldObjectComp_Arena> All =>
             Find.WorldObjects.Settlements.Select(Of).Where(c => c != null && c.HasArena);
 
-        public List<BoutOffer> CurrentOffers()
+        public bool OffersStale => offersTick < 0 || Find.TickManager.TicksGame - offersTick > OfferRefreshTicks || offers.Count == 0;
+
+        /// <summary>Read-only for the UI; offers are generated in the world tick so every Multiplayer client rolls the same ones.</summary>
+        public List<BoutOffer> CurrentOffers() => offers;
+
+        public override void CompTickInterval(int delta)
         {
-            if (offersTick < 0 || Find.TickManager.TicksGame - offersTick > OfferRefreshTicks || offers.Count == 0)
-                RefreshOffers();
-            return offers;
+            if (OffersStale && HasArena && MapComponent_ArenaBout.Running(this) == null) RefreshOffers();
         }
 
         public void RefreshOffers()
@@ -110,7 +134,7 @@ namespace BloodAndSand
             {
                 defaultLabel = "BS_ArenaGizmo".Translate(),
                 defaultDesc = "BS_ArenaGizmoDesc".Translate(Settlement.Label),
-                icon = ContentFinder<Texture2D>.Get("UI/Commands/AttackSettlement"),
+                icon = DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Gladius")?.uiIcon ?? BaseContent.BadTex,
                 action = () => Find.WindowStack.Add(new Dialog_Arena(this, caravan)),
             };
         }
@@ -118,7 +142,11 @@ namespace BloodAndSand
         public override string CompInspectStringExtra()
         {
             if (!HasArena) return null;
-            return "BS_InspectArena".Translate(Layout?.label ?? "?", IsCapital ? "BS_Capital".Translate() : TaggedString.Empty);
+            string text = "BS_InspectArena".Translate(Layout?.label ?? "?", IsCapital ? "BS_Capital".Translate() : TaggedString.Empty);
+            List<Captive> held = Captivity.Get.At(Settlement).ToList();
+            if (held.Count > 0)
+                text += "\n" + "BS_InspectCaptives".Translate(held.Select(c => $"{c.pawn.LabelShort} ({c.wins}/{c.winsNeeded})").ToCommaList());
+            return text;
         }
 
         public override void PostExposeData()

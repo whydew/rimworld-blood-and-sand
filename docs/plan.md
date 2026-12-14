@@ -11,11 +11,16 @@ These answer design open questions. All can be revisited.
 - **Sides:** opponents belong to the hidden, always-hostile `BS_Gladiators` faction. AI teammates belong to the host faction. Animal opponents are manhunters.
 - **Roster:** every arena keeps resident gladiators as world pawns. Their Elo rating feeds the rankings.
 - **Rankings:** one Elo rating per pawn (vanilla `EloUtility`). The global, faction and settlement ladders filter the same ratings by where each pawn has fought.
-- **Multiplayer:** every state change from the UI goes through one static class, `ArenaActions`, so we can mark its methods `[SyncMethod]`. Randomness uses `Rand`.
+- **Multiplayer:** every state change from the UI goes through `ArenaActions`, whose methods are `[SyncMethod]`s (Multiplayer API 0.6.0, shipped in `Assemblies`). Offers are rolled in the world tick, never in the UI. Randomness uses `Rand`.
+- **Hostile hosts** (pirates, hostile tribes) still run bouts for your caravans, but never lend teammates: team bouts are only offered by friendly hosts.
+- **Unarmed fighters** get a steel gladius on loan for the bout. Weapons a downed fighter drops are handed back on the way out.
+- **Captivity (M2):** captives stay your colonists and wait off-map as world pawns. Every half day to two days, all captives at one arena fight a forced bout together against as many gladiators. Each needs 2–4 wins; on reaching it the host frees them (a caravan at its settlement) or, 30% of the time, demands 1–2 more. A living captive keeps the game from ending.
+- **Raid kidnaps:** 60% of vanilla kidnappings by a faction that has an arena go to that arena instead of the kidnap list.
+- **Total defeat:** when every free colonist you have is downed on a home map with standing raiders of an arena faction, all of them are carried to that faction's nearest arena and healed. Looters take 3–8 valuable stacks from the empty home every 3–6 days.
 
 ## Milestones
 
-### M1: bouts at AI settlements (core loop)
+### M1: bouts at AI settlements (core loop) — done
 
 1. Scaffold: csproj, About, deploy, self-test harness, debug actions.
 2. Arena layouts: `ArenaLayoutDef` (ASCII grid + legend) and the pocket-map generator. Astra designs the layouts: see [arenas.md](arenas.md).
@@ -28,7 +33,11 @@ These answer design open questions. All can be revisited.
 
 ### M2: forced fights
 
-Raid kidnaps into a captor's arena, total defeat (all colonists captured and fighting for survival), the merchant/event kidnap, and the Empire demand event (Royalty).
+1. Captivity core, forced bouts, freedom, game-over guard. *Done.*
+2. Raid kidnaps into a captor's arena. *Done.*
+3. Total defeat and looters. *Done.*
+4. Abduction event (events and merchants kidnap a pawn).
+5. Empire demand event (Royalty): bribe, hand over a prisoner, or lose a pawn by force.
 
 ### M3: renown, teammates, event tournaments
 

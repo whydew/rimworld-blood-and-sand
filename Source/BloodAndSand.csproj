@@ -18,11 +18,14 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>..\Assemblies\</OutputPath>
     <DebugType>none</DebugType>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <DeployDir Condition="'$(DeployDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\BloodAndSand</DeployDir>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5005-unstable" ExcludeAssets="runtime" />
+    <!-- Shipped in Assemblies: without the Multiplayer mod it falls back to a no-op, so [SyncMethod] stays inert. -->
+    <PackageReference Include="RimWorld.MultiplayerAPI" Version="0.6.0" />
     <Reference Include="0Harmony">
       <HintPath>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HintPath>
       <Private>false</Private>
@@ -33,7 +36,9 @@
     <ItemGroup>
       <ModFiles Include="..\About\**;..\Defs\**;..\Patches\**;..\Assemblies\**;..\Languages\**;..\Textures\**" />
     </ItemGroup>
-    <Copy SourceFiles="@(ModFiles)" DestinationFiles="@(ModFiles->'$(DeployDir)\%(RelativeDir)%(Filename)%(Extension)'->Replace('..\', ''))" SkipUnchangedFiles="true" />
+    <!-- Mirror, not merge: files another checkout deployed must not linger. -->
+    <RemoveDir Directories="$(DeployDir)\About;$(DeployDir)\Defs;$(DeployDir)\Patches;$(DeployDir)\Assemblies;$(DeployDir)\Languages;$(DeployDir)\Textures" />
+    <Copy SourceFiles="@(ModFiles)" DestinationFiles="@(ModFiles->'$(DeployDir)\%(RelativeDir)%(Filename)%(Extension)'->Replace('..\', ''))" SkipUnchangedFiles="false" />
   </Target>
 
 </Project>

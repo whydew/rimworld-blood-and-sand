@@ -60,4 +60,17 @@
   <BS_SeriesWon>Your fighters won at {0}: {1} of {2} rounds.</BS_SeriesWon>
   <BS_SeriesLost>Your fighters were beaten at {0}, winning {1} of {2} rounds.</BS_SeriesLost>
   <BS_Payout>Earned:</BS_Payout>
+
+  <BS_InspectCaptives>Holding your people: {0}</BS_InspectCaptives>
+  <BS_CapturedLabel>Forced to fight: {0}</BS_CapturedLabel>
+  <BS_CapturedText>{0} has been taken to the arena at {1}. {2} will make them fight as a gladiator for as long as it pleases.\n\n{0} is still one of yours. Win enough bouts and the host may let them go.</BS_CapturedText>
+  <BS_ForcedBoutLabel>Forced bout</BS_ForcedBoutLabel>
+  <BS_ForcedBoutText>{0} must fight in the arena at {1}. Watch, or take control of them yourself.</BS_ForcedBoutText>
+  <BS_MoreFightsDemanded>{1} isn't finished with {0}: it demands more fights before letting them go.</BS_MoreFightsDemanded>
+  <BS_FreedLabel>Freed from the arena</BS_FreedLabel>
+  <BS_FreedText>{0} won their freedom at {1}. They wait outside the settlement, ready to travel.</BS_FreedText>
+  <BS_TotalDefeatLabel>Total defeat</BS_TotalDefeatLabel>
+  <BS_TotalDefeatText>Every one of your colonists has fallen. {0} carries them off to the arena at {1}, where their wounds will be healed and they will fight for their lives: {2}.\n\nYour home stands empty. Looters may come while you're away. Win enough bouts, and the host may set your people free.</BS_TotalDefeatText>
+  <BS_LootersLabel>Looters</BS_LootersLabel>
+  <BS_LootersText>With nobody home, looters picked through {0} and carried off:\n\n{1}</BS_LootersText>
 </LanguageData>

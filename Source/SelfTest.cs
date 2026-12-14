@@ -88,7 +88,7 @@ namespace BloodAndSand
         }
     }
 
-    public static class SelfTestScripts
+    public static partial class SelfTestScripts
     {
         public static IEnumerable<Func<bool>> For(string mode) => mode switch
         {
@@ -97,7 +97,11 @@ namespace BloodAndSand
             "tournament" => Tournament(),
             "loss" => TeamLoss(),
             "beasts" => Beasts(),
-            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts()),
+            "ui" => Ui(),
+            "captivity" => CaptivityScript(),
+            "defeat" => TotalDefeat(),
+            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts())
+                .Concat(CaptivityScript()).Concat(TotalDefeat()),
             _ => Unknown(mode),
         };
 
@@ -124,7 +128,6 @@ namespace BloodAndSand
 
         private static int OfferIndex(WorldObjectComp_Arena arena, BoutOffer offer)
         {
-            arena.CurrentOffers();
             arena.offers.Insert(0, offer);
             return 0;
         }
@@ -162,14 +165,18 @@ namespace BloodAndSand
             SelfTest.Info($"arena: {arena.Settlement.Label}, {arena.Style}, {arena.Layout?.defName}");
             List<Pawn> pawns = FreeFighters(2);
             Caravan caravan = ArenaDebug.SendToArena(pawns, arena);
-            SelfTest.Check(arena.CurrentOffers().Count >= 3, "arena offers at least three bouts");
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+            yield return () => arena.CurrentOffers().Count >= 3;
+            SelfTest.Check(arena.CurrentOffers().Count >= 3, "the world tick has filled the arena's offers");
             int index = OfferIndex(arena, BoutOffer.Make(arena, BoutFormat.Duel, 0, 1));
             Pawn fighter = pawns[0];
             fighter.playerSettings.hostilityResponse = HostilityResponseMode.Flee;
-            Map map = ArenaActions.StartBout(arena.Settlement, caravan, index, new List<Pawn> { fighter });
+            Map map = ArenaActions.StartBoutNow(arena.Settlement, caravan, index, new List<Pawn> { fighter });
             if (!SelfTest.Check(map != null, "bout starts")) yield break;
             MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(map);
             SelfTest.Check(fighter.Spawned && fighter.Map == map, "fighter is on the arena map");
+            SelfTest.Check(fighter.equipment.Primary != null, "the fighter holds a weapon (lent if they came unarmed)");
+            bool lent = bout.loaned.Count > 0;
             SelfTest.Check(caravan.ContainsPawn(pawns[1]) && !caravan.ContainsPawn(fighter), "the rest of the caravan waits outside");
             SelfTest.Check(bout.opponents.Count == 1 && bout.opponents[0].Spawned, "one opponent is on the sand");
             SelfTest.Check(bout.opponents[0].HostileTo(fighter), "the opponent is hostile to the fighter");
@@ -184,6 +191,7 @@ namespace BloodAndSand
             yield return () => !Find.Maps.Contains(map);
             SelfTest.Check(fighter.Dead || caravan.ContainsPawn(fighter), "the fighter is back in the caravan");
             SelfTest.Check(fighter.Dead || fighter.playerSettings.hostilityResponse == HostilityResponseMode.Flee, "the fighter's own hostility response is restored");
+            SelfTest.Check(!lent || fighter.equipment?.Primary == null || fighter.Dead, "the lent weapon was taken back");
             ArenaRecord rec = Rankings.Get.Lookup(fighter);
             SelfTest.Check(rec != null && rec.wins + rec.losses == 1, "the bout is on the fighter's record");
             SelfTest.Check(Rankings.Get.Ladder(RankScope.Settlement, arena).Any(r => r.pawn == fighter) || fighter.Dead, "the fighter is on the settlement ladder");
@@ -219,7 +227,7 @@ namespace BloodAndSand
             List<string> rewardDefs = offer.rewards.Select(t => t.def.defName).ToList();
             Pawn fighter = pawns[0];
             int silverBefore = CaravanInventoryUtility.AllInventoryItems(caravan).Where(t => t.def == ThingDefOf.Silver).Sum(t => t.stackCount);
-            Map map = ArenaActions.StartBout(arena.Settlement, caravan, OfferIndex(arena, offer), new List<Pawn> { fighter });
+            Map map = ArenaActions.StartBoutNow(arena.Settlement, caravan, OfferIndex(arena, offer), new List<Pawn> { fighter });
             MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(map);
             var fates = new[] { LoserFate.Execute, LoserFate.Enslave, LoserFate.Release };
             var losers = new List<Pawn>();
@@ -256,12 +264,23 @@ namespace BloodAndSand
 
         private static IEnumerable<Func<bool>> TeamLoss()
         {
-            WorldObjectComp_Arena arena = Arena();
+            WorldObjectComp_Arena hostile = Arena(a => !a.HostFriendly);
+            if (hostile != null)
+                SelfTest.Check(hostile.CurrentOffers().All(o => o.format != BoutFormat.Team), "a hostile host offers no team bouts");
+            WorldObjectComp_Arena arena = Arena(a => a.HostFriendly);
+            if (arena == null)
+            {
+                SelfTest.Info("no friendly arena on this world; team bout skipped");
+                yield break;
+            }
             List<Pawn> pawns = FreeFighters(1);
             Caravan caravan = ArenaDebug.SendToArena(pawns, arena);
             BoutOffer offer = BoutOffer.Make(arena, BoutFormat.Team, 0, 2);
             offer.deathChance = 0f;
-            Map map = ArenaActions.StartBout(arena.Settlement, caravan, OfferIndex(arena, offer), pawns);
+            ThingWithComps rifle = (ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_AssaultRifle"));
+            pawns[0].equipment.DestroyAllEquipment();
+            pawns[0].equipment.AddEquipment(rifle);
+            Map map = ArenaActions.StartBoutNow(arena.Settlement, caravan, OfferIndex(arena, offer), pawns);
             MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(map);
             SelfTest.Check(bout.teammates.Count == 2 && bout.teammates.All(t => t.Faction == arena.Host), "two host fighters fill the team");
             SelfTest.Check(bout.opponents.Count == 3, "three opponents");
@@ -271,9 +290,54 @@ namespace BloodAndSand
             yield return () => !Find.Maps.Contains(map);
             Pawn p = pawns[0];
             SelfTest.Check(!p.Dead && CaravanUtility.GetCaravan(p) != null, "the spared loser is back in a new caravan");
+            SelfTest.Check(p.equipment.Primary == rifle || p.inventory.innerContainer.Contains(rifle), "the loser's own dropped weapon came home with them");
             SelfTest.Check(bout.roundsWon == 0 && bout.stage == BoutStage.Done, "the series ended after the lost first round");
             SelfTest.Check(bout.teammates.All(t => !t.Spawned), "teammates went home");
             Return(CaravanUtility.GetCaravan(p));
+            yield return Frames(5);
+        }
+
+        // ---------- the dialogs, drawn on real data ----------
+
+        private static IEnumerable<Func<bool>> Screenshot(string name)
+        {
+            yield return Frames(10);
+            ScreenshotTaker.TakeNonSteamShot("bstest_" + name);
+            SelfTest.Info($"screenshot bstest_{name}.png");
+            yield return Frames(10);
+        }
+
+        private static IEnumerable<Func<bool>> Ui()
+        {
+            WorldObjectComp_Arena arena = Arena();
+            List<Pawn> pawns = FreeFighters(3);
+            Caravan caravan = ArenaDebug.SendToArena(pawns, arena);
+            Rankings.Get.RecordRound(arena, pawns.Take(1), arena.Roster().Take(1), true);
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
+            yield return () => arena.CurrentOffers().Count >= 3;
+            CameraJumper.TryJumpAndSelect(caravan);
+            var dialog = new Dialog_Arena(arena, caravan);
+            Find.WindowStack.Add(dialog);
+            foreach (var w in Screenshot("arena_bouts")) yield return w;
+            SelfTest.Check(Find.WindowStack.IsOpen<Dialog_Arena>(), "the arena dialog draws without closing");
+            dialog.showRankings = true;
+            foreach (var w in Screenshot("arena_rankings")) yield return w;
+            dialog.scope = RankScope.Global;
+            foreach (var w in Screenshot("arena_rankings_global")) yield return w;
+            dialog.Close();
+            yield return Frames(5);
+            Map map = ArenaActions.StartBoutNow(arena.Settlement, caravan, OfferIndex(arena, BoutOffer.Make(arena, BoutFormat.Team, 1, 1)), pawns.Take(1).ToList());
+            MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(map);
+            foreach (var w in Screenshot("arena_map")) yield return w;
+            ArenaDebug.DownAll(bout.opponents);
+            yield return () => bout.stage == BoutStage.AwaitingFate;
+            Find.WindowStack.Add(new Dialog_LoserFate(bout));
+            foreach (var w in Screenshot("loser_fate")) yield return w;
+            SelfTest.Check(Find.WindowStack.IsOpen<Dialog_LoserFate>(), "the fate dialog draws without closing");
+            foreach (PendingFate f in bout.pendingFates.ToList()) ArenaActions.ResolveFate(map, f.pawn, LoserFate.Release);
+            yield return () => !Find.Maps.Contains(map);
+            SelfTest.Check(!Find.WindowStack.IsOpen<Dialog_LoserFate>(), "the fate dialog closes once every fate is decided");
+            Return(CaravanUtility.GetCaravan(pawns[0]));
             yield return Frames(5);
         }
 
@@ -284,7 +348,7 @@ namespace BloodAndSand
             WorldObjectComp_Arena arena = Arena();
             List<Pawn> pawns = FreeFighters(2);
             Caravan caravan = ArenaDebug.SendToArena(pawns, arena);
-            Map map = ArenaActions.StartBout(arena.Settlement, caravan, OfferIndex(arena, BoutOffer.Make(arena, BoutFormat.Beasts, 0, 1)), pawns);
+            Map map = ArenaActions.StartBoutNow(arena.Settlement, caravan, OfferIndex(arena, BoutOffer.Make(arena, BoutFormat.Beasts, 0, 1)), pawns);
             MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(map);
             SelfTest.Check(bout.opponents.Count > 0 && bout.opponents.All(b => b.RaceProps.Animal && b.InMentalState), "manhunting beasts are on the sand");
             SelfTest.Check(caravan.Destroyed, "an emptied caravan is gone while its fighters are inside");

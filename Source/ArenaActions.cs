@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
+using Multiplayer.API;
 using Verse;
 
 namespace BloodAndSand
@@ -15,8 +16,20 @@ namespace BloodAndSand
         public static bool CanFight(Pawn p) =>
             p.IsColonist && !p.Downed && !p.Dead && !p.WorkTagIsDisabled(WorkTags.Violent) && !p.InMentalState;
 
+        /// <summary>True on the client whose player clicked, so camera moves don't yank everyone's view.</summary>
+        private static bool LocalPlayerActed => !MP.IsInMultiplayer || MP.IsExecutingSyncCommandIssuedBySelf;
+
+        [SyncMethod(cancelIfAnyArgNull = true)]
+        public static void StartBout(Settlement settlement, Caravan caravan, int offerIndex, List<Pawn> chosen)
+        {
+            Map map = StartBoutNow(settlement, caravan, offerIndex, chosen);
+            if (map == null || !LocalPlayerActed) return;
+            Current.Game.CurrentMap = map;
+            CameraJumper.TryJump(MapComponent_ArenaBout.Of(map).Center, map);
+        }
+
         /// <summary>Takes the chosen pawns out of the caravan and starts the bout on a new arena map.</summary>
-        public static Map StartBout(Settlement settlement, Caravan caravan, int offerIndex, List<Pawn> chosen)
+        public static Map StartBoutNow(Settlement settlement, Caravan caravan, int offerIndex, List<Pawn> chosen)
         {
             WorldObjectComp_Arena arena = WorldObjectComp_Arena.Of(settlement);
             if (arena == null || !arena.HasArena || MapComponent_ArenaBout.Running(arena) != null) return null;
@@ -46,11 +59,10 @@ namespace BloodAndSand
             MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(map);
             bout.held = held;
             bout.Begin(settlement, caravan, offer, chosen);
-            Current.Game.CurrentMap = map;
-            CameraJumper.TryJump(bout.Center, map);
             return map;
         }
 
+        [SyncMethod(cancelIfAnyArgNull = true)]
         public static void ResolveFate(Map map, Pawn loser, LoserFate fate)
         {
             MapComponent_ArenaBout.Of(map)?.ResolveFate(loser, fate);

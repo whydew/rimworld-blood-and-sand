@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using HarmonyLib;
+using Multiplayer.API;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -12,6 +13,7 @@ namespace BloodAndSand
         static BloodAndSandMod()
         {
             new Harmony("matt.bloodandsand").PatchAll();
+            if (MP.enabled) MP.RegisterAll();
         }
     }
 

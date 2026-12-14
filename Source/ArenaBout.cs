@@ -65,6 +65,10 @@ namespace BloodAndSand
         public List<PendingFate> pendingFates = new List<PendingFate>();
         /// <summary>Each fighter's own hostility response, restored when they leave; in the arena they must attack.</summary>
         public List<HostilityResponseMode> savedResponses = new List<HostilityResponseMode>();
+        /// <summary>Weapons the host lent to fighters who came unarmed; taken back when they leave.</summary>
+        public List<Thing> loaned = new List<Thing>();
+        /// <summary>Weapons fighters brought; a downed pawn drops theirs on the sand, so it is handed back on the way out.</summary>
+        public List<Thing> ownWeapons = new List<Thing>();
 
         public MapComponent_ArenaBout(Map map) : base(map) { }
 
@@ -105,8 +109,10 @@ namespace BloodAndSand
                 GenSpawn.Spawn(p, starts[i++ % starts.Count], map);
                 savedResponses.Add(p.playerSettings.hostilityResponse);
                 p.playerSettings.hostilityResponse = HostilityResponseMode.Attack;
+                if (p.equipment?.Primary != null) ownWeapons.Add(p.equipment.Primary);
+                LendWeaponIfUnarmed(p);
             }
-            if (offer.format == BoutFormat.Team)
+            if (offer.format == BoutFormat.Team && Arena.HostFriendly)
             {
                 for (int n = fighters.Count; n < offer.playerSlots; n++)
                 {
@@ -117,6 +123,16 @@ namespace BloodAndSand
                 }
             }
             StartRound();
+        }
+
+        private void LendWeaponIfUnarmed(Pawn p)
+        {
+            if (p.equipment == null || p.equipment.Primary != null) return;
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_Gladius");
+            if (def == null) return;
+            var weapon = (ThingWithComps)ThingMaker.MakeThing(def, ThingDefOf.Steel);
+            p.equipment.AddEquipment(weapon);
+            loaned.Add(weapon);
         }
 
         private void StartRound()
@@ -329,9 +345,17 @@ namespace BloodAndSand
                 Gladiators.HealFully(mate);
                 Find.WorldPawns.PassToWorld(mate);
             }
+            var payout = new List<Thing>();
+            RestoreFighters(payout);
+            if (offer.forced)
+            {
+                foreach (Thing t in payout) if (!t.Destroyed) t.Destroy();
+                Captivity.Get.AfterForcedBout(host, fighters, lastRoundWon);
+                GameComponent_BloodAndSand.Get.QueueDestroy(map);
+                return;
+            }
             var silver = ThingMaker.MakeThing(ThingDefOf.Silver);
             silver.stackCount = roundsWon * offer.silverPerRound;
-            var payout = new List<Thing>();
             if (silver.stackCount > 0) payout.Add(silver);
             if (won)
             {
@@ -342,17 +366,35 @@ namespace BloodAndSand
             offer.DestroyRewards();
             Caravan home = ReturnHome(payout);
             string summary = (won ? "BS_SeriesWon" : "BS_SeriesLost").Translate(host.Label, roundsWon, offer.rounds);
-            if (payout.Count > 0) summary += "\n\n" + "BS_Payout".Translate() + "\n" + payout.Select(t => t.LabelCap.ToString()).ToLineList("- ");
+            List<Thing> earned = payout.Where(t => !(t is Corpse)).ToList();
+            if (earned.Count > 0) summary += "\n\n" + "BS_Payout".Translate() + "\n" + earned.Select(t => t.LabelCap.ToString()).ToLineList("- ");
             Find.LetterStack.ReceiveLetter(won ? "BS_SeriesWonLabel".Translate() : "BS_SeriesLostLabel".Translate(), summary,
                 won ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent, home);
             GameComponent_BloodAndSand.Get.QueueDestroy(map);
         }
 
-        /// <summary>Living fighters, captives and the fallen go back to the caravan, or form a new one at the settlement.</summary>
-        private Caravan ReturnHome(List<Thing> payout)
+        /// <summary>Gives fighters their own settings and weapons back and takes back what the host lent.</summary>
+        private void RestoreFighters(List<Thing> payout)
         {
             for (int i = 0; i < fighters.Count && i < savedResponses.Count; i++)
                 if (fighters[i].playerSettings != null) fighters[i].playerSettings.hostilityResponse = savedResponses[i];
+            foreach (Thing weapon in loaned)
+                if (!weapon.Destroyed) weapon.Destroy();
+            loaned.Clear();
+            foreach (Thing weapon in ownWeapons.Where(w => w.Spawned && w.Map == map))
+            {
+                Pawn owner = fighters.FirstOrDefault(p => !p.Dead && p.equipment?.Primary == null) ?? fighters.FirstOrDefault(p => !p.Dead);
+                weapon.DeSpawn();
+                if (owner == null) payout.Add(weapon);
+                else if (owner.equipment.Primary == null) owner.equipment.AddEquipment((ThingWithComps)weapon);
+                else owner.inventory.innerContainer.TryAdd(weapon);
+            }
+            ownWeapons.Clear();
+        }
+
+        /// <summary>Living fighters, captives and the fallen go back to the caravan, or form a new one at the settlement.</summary>
+        private Caravan ReturnHome(List<Thing> payout)
+        {
             var pawns = new List<Pawn>();
             var things = new List<Thing>(payout);
             foreach (Pawn p in fighters.Concat(captives))
@@ -419,11 +461,17 @@ namespace BloodAndSand
             Scribe_Collections.Look(ref held, "held", LookMode.Reference);
             Scribe_Collections.Look(ref pendingFates, "pendingFates", LookMode.Deep);
             Scribe_Collections.Look(ref savedResponses, "savedResponses", LookMode.Value);
+            Scribe_Collections.Look(ref loaned, "loaned", LookMode.Reference);
+            Scribe_Collections.Look(ref ownWeapons, "ownWeapons", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 fighters ??= new List<Pawn>(); teammates ??= new List<Pawn>(); opponents ??= new List<Pawn>();
                 captives ??= new List<Pawn>(); held ??= new List<Pawn>(); pendingFates ??= new List<PendingFate>();
                 savedResponses ??= new List<HostilityResponseMode>();
+                loaned ??= new List<Thing>();
+                loaned.RemoveAll(t => t == null);
+                ownWeapons ??= new List<Thing>();
+                ownWeapons.RemoveAll(t => t == null);
             }
         }
     }

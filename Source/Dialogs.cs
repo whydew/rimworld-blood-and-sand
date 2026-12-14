@@ -14,8 +14,8 @@ namespace BloodAndSand
         private readonly Caravan caravan;
         private int selected;
         private readonly HashSet<Pawn> chosen = new HashSet<Pawn>();
-        private bool showRankings;
-        private RankScope scope = RankScope.Settlement;
+        internal bool showRankings;
+        internal RankScope scope = RankScope.Settlement;
         private Vector2 scroll;
 
         private const float RowHeight = 28f;
@@ -114,8 +114,8 @@ namespace BloodAndSand
             foreach (RankScope s in new[] { RankScope.Settlement, RankScope.Faction, RankScope.Global })
             {
                 Rect b = new Rect(x, rect.y, 150f, 28f);
-                if (s == scope) Widgets.DrawHighlightSelected(b);
                 if (Widgets.ButtonText(b, ("BS_Scope_" + s).Translate())) scope = s;
+                if (s == scope) Widgets.DrawBox(b, 2);
                 x += 160f;
             }
             List<ArenaRecord> ladder = Rankings.Get.Ladder(scope, arena);
@@ -175,6 +175,7 @@ namespace BloodAndSand
                 float bx = row.x + 6f;
                 foreach (LoserFate fate in new[] { LoserFate.Execute, LoserFate.Release, LoserFate.Enslave })
                 {
+                    if (fate == LoserFate.Enslave && bout.offer.forced) continue;
                     string label = fate == LoserFate.Enslave && !ModsConfig.IdeologyActive ? "BS_Fate_Imprison".Translate() : ("BS_Fate_" + fate).Translate();
                     if (Widgets.ButtonText(new Rect(bx, row.y + 30f, 150f, 28f), label))
                         ArenaActions.ResolveFate(bout.map, f.pawn, fate);

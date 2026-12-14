@@ -3,3 +3,5 @@
 - 2026-12-13: Plan written ([plan.md](plan.md)): bouts on pocket maps, opponents in a hidden hostile faction, milestones M1–M5.
 - 2026-12-13: Astra designed 9 arena layouts (Defs/ArenaLayouts, docs/arenas.md); Gemini wrote docs/research/ (arena mods, M2 vanilla APIs, Multiplayer API).
 - 2026-12-13: M1 core loop built (Source/*.cs): arena presence, offers, pocket-map bouts, fates, rewards, Elo rankings, debug actions. `Tools/selftest.ps1 -Mode all`: 76/76 pass, no errors. Fix found in game: colonists only fight with hostility response Attack, so bouts set it and restore it.
+- 2026-12-13: UI self-test (`-Mode ui`) screenshots both dialogs; MP sync added (`ArenaActions` `[SyncMethod]`s, offers rolled in world tick). Fixes: hostile hosts give no teammates, unarmed fighters get a lent gladius, dropped weapons come home.
+- 2026-12-13: M2 core (Source/Captivity.cs): captivity, forced bouts, freedom, raid-kidnap diversion, total defeat + looters, game-over guard. `captivity` 9/9, `defeat` 10/10, no errors. selftest.ps1 now takes a lock and a per-run backup after two concurrent runs clobbered the user's ModsConfig.xml.

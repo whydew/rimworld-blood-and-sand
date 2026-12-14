@@ -7,6 +7,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Mode,
     [switch]$Dlc,
+    [switch]$Build,
     [string]$OutDir = "",
     [int]$TimeoutSeconds = 900
 )
@@ -17,11 +18,26 @@ $data = Join-Path $env:USERPROFILE "AppData\LocalLow\Ludeon Studios\RimWorld by 
 $modsConfig = Join-Path $data "Config\ModsConfig.xml"
 $log = Join-Path $data "Logs\Player.log"
 
-if (Get-Process -Name RimWorld -ErrorAction SilentlyContinue) {
-    throw "RimWorld is already running; close it first."
+# Only one test run may touch the mod list and the game at a time. The lock file holds that turn;
+# the game itself may also be open from another run or by hand, so wait for both (up to 30 minutes).
+$lock = "$modsConfig.bstest-lock"
+$waitUntil = (Get-Date).AddMinutes(30)
+$lockStream = $null
+while ($true) {
+    if (-not (Get-Process -Name RimWorld -ErrorAction SilentlyContinue)) {
+        try { $lockStream = [System.IO.File]::Open($lock, 'CreateNew', 'Write', 'None'); break } catch { }
+    }
+    if ((Get-Date) -gt $waitUntil) { throw "RimWorld or another self-test is still running; close it first." }
+    Start-Sleep -Seconds 5
+}
+try {
+# -Build deploys this checkout right before launching, in case another checkout deployed meanwhile.
+if ($Build) {
+    dotnet build (Join-Path $PSScriptRoot "..\Source\BloodAndSand.csproj") -c Release -v q | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "build failed" }
 }
 
-$backup = "$modsConfig.bstest-backup"
+$backup = "$modsConfig.bstest-backup-$PID"
 Copy-Item $modsConfig $backup -Force
 try {
     [xml]$cfg = Get-Content $modsConfig -Raw
@@ -50,6 +66,11 @@ finally {
     Copy-Item $backup $modsConfig -Force
     Remove-Item $backup -Force
 }
+}
+finally {
+    $lockStream.Dispose()
+    Remove-Item $lock -Force -ErrorAction SilentlyContinue
+}
 
 Write-Output "---- result (done=$done) ----"
 Select-String -Path $log -Pattern "\[BSTEST\]" | ForEach-Object { $_.Line }
@@ -59,4 +80,7 @@ Select-String -Path $log -Pattern "^(Exception|.*\bERROR\b|.*Error while|.*Could
 if ($OutDir) {
     New-Item -ItemType Directory -Force $OutDir | Out-Null
     Copy-Item $log (Join-Path $OutDir "Player-$Mode.log") -Force
+    Get-ChildItem (Join-Path $data "Screenshots") -Filter "bstest_*.png" -ErrorAction SilentlyContinue |
+        Where-Object { $_.LastWriteTime -gt $started } |
+        ForEach-Object { Move-Item $_.FullName (Join-Path $OutDir $_.Name) -Force }
 }

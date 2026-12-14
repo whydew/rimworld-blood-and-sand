@@ -30,6 +30,8 @@ namespace BloodAndSand
         public float deathChance;
         public int silverPerRound;
         public int goodwill;
+        /// <summary>A forced fight of captives: no rewards, survivors go back to their cells.</summary>
+        public bool forced;
         public List<Thing> rewards = new List<Thing>();
 
         public const int MaxTier = 2;
@@ -66,6 +68,7 @@ namespace BloodAndSand
             Scribe_Values.Look(ref deathChance, "deathChance");
             Scribe_Values.Look(ref silverPerRound, "silverPerRound");
             Scribe_Values.Look(ref goodwill, "goodwill");
+            Scribe_Values.Look(ref forced, "forced");
             Scribe_Collections.Look(ref rewards, "rewards", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) rewards ??= new List<Thing>();
         }
@@ -75,7 +78,7 @@ namespace BloodAndSand
             var list = new List<BoutOffer>
             {
                 Make(arena, BoutFormat.Duel, Rand.RangeInclusive(0, 1), 1),
-                Make(arena, Rand.Bool ? BoutFormat.Team : BoutFormat.Handicap, Rand.RangeInclusive(0, 2), 1),
+                Make(arena, arena.HostFriendly && Rand.Bool ? BoutFormat.Team : BoutFormat.Handicap, Rand.RangeInclusive(0, 2), 1),
                 Make(arena, BoutFormat.Beasts, Rand.RangeInclusive(0, 1), Rand.RangeInclusive(1, 2)),
             };
             if (arena.IsCapital) list.Add(Make(arena, BoutFormat.Duel, 1, Rand.RangeInclusive(3, 5)));
