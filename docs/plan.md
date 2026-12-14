@@ -50,3 +50,5 @@ Ideology precept, Biotech gladiator breeding, Anomaly cultist teleport.
 ### M5: your own arena
 
 A buildable arena at your colony that hosts bouts.
+
+Decision (2026-12-13, revisable): an **arena gate** building at a home colony. Its gizmo opens the usual arena dialog with your colony as host; challengers are travelling gladiators (`BS_Gladiators`), so no teammates and no host verdict (you decide every fate). Bouts run on a pocket map from one of three `Colony`-style layouts the player picks at the gate. Fighters go out from and come back to the home map, not a caravan. Spectators pay silver per round instead of the host.
