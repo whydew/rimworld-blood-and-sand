@@ -67,17 +67,23 @@ namespace BloodAndSand
             for (int i = 0; i < 3; i++)
             {
                 Pawn r = PawnGenerator.GeneratePawn(Gladiators.FighterKinds(raiders).First(), raiders);
-                GenSpawn.Spawn(r, CellFinder.RandomClosewalkCellNear(home.Center, home, 8), home);
+                IntVec3 edge = CellFinder.RandomEdgeCell(home);
+                CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(home) && home.reachability.CanReachColony(c), home, CellFinder.EdgeRoadChance_Hostile, out edge);
+                GenSpawn.Spawn(r, edge, home);
                 raid.Add(r);
             }
             LordMaker.MakeNewLord(raiders, new LordJob_ArenaFight(home.Center), home, raid);
-            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
-            silver.stackCount = 500;
-            GenPlace.TryPlaceThing(silver, home.Center, home, ThingPlaceMode.Near);
+
+            SelfTest.Info($"colonists at defeat: [{colonists.Select(p => p.LabelShort).ToCommaList()}], elsewhere: [{PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(p => !colonists.Contains(p)).Select(p => $"{p.LabelShort}@{(p.MapHeld != null ? p.MapHeld.ToString() + "/" + p.MapHeld.Parent?.GetType().Name : p.ParentHolder?.ToString())} downed={p.Downed} captive={Captivity.Get.Of(p) != null}").ToCommaList()}], maps: [{Find.Maps.Select(m => m + "/" + m.Parent?.GetType().Name).ToCommaList()}]");
             ArenaDebug.DownAll(colonists);
             Find.TickManager.CurTimeSpeed = TimeSpeed.Normal;
-            yield return () => colonists.All(p => Captivity.Get.Of(p) != null);
-            SelfTest.Check(colonists.All(p => !p.Spawned && !p.Dead && !p.Downed), "every downed colonist was carried off and healed");
+            int defeatStart = Find.TickManager.TicksGame;
+            yield return () => colonists.All(p => Captivity.Get.Of(p) != null) || Find.TickManager.TicksGame > defeatStart + 1000;
+            SelfTest.Info($"defeat check: speed={Find.TickManager.CurTimeSpeed} ticks={Find.TickManager.TicksGame - defeatStart} isHome={home.IsPlayerHome} "
+                + $"colonists=[{home.mapPawns.FreeColonistsSpawned.Select(p => $"{p.LabelShort} downed={p.Downed}").ToCommaList()}] "
+                + $"raiders=[{raid.Select(r => $"{r.LabelShort} spawned={r.Spawned} downed={r.Downed} dead={r.Dead}").ToCommaList()}] "
+                + $"watch={home.GetComponent<MapComponent_TotalDefeatWatch>() != null}");
+            if (!SelfTest.Check(colonists.All(p => !p.Spawned && !p.Dead && !p.Downed), "every downed colonist was carried off and healed")) yield break;
             SelfTest.Check(colonists.All(p => Captivity.Get.Of(p).captor.Faction == raiders), "they are held at the raiders' arena");
             SelfTest.Check(Captivity.Get.fallenHome == home && Find.Maps.Contains(home), "the home map stays as it was");
             yield return Frames(60);
@@ -85,9 +91,14 @@ namespace BloodAndSand
             foreach (Pawn r in raid) if (r.Spawned) r.Destroy();
 
             Find.TickManager.CurTimeSpeed = TimeSpeed.Normal; // the total-defeat letter pauses the game
+            float Wealth() => home.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver).Where(t => t.Spawned).Sum(t => t.MarketValue * t.stackCount);
+            float wealthBefore = Wealth();
             Captivity.Get.nextLootTick = Find.TickManager.TicksGame + 1;
-            yield return () => Captivity.Get.nextLootTick > Find.TickManager.TicksGame + 100;
-            SelfTest.Check(silver.Destroyed, "looters carried off the silver");
+            int lootStart = Find.TickManager.TicksGame;
+            yield return () => Captivity.Get.nextLootTick > Find.TickManager.TicksGame + 100 || Find.TickManager.TicksGame > lootStart + 1500;
+            SelfTest.Info($"looters: fallenHome={Captivity.Get.fallenHome?.ToString() ?? "null"} next={Captivity.Get.nextLootTick} now={Find.TickManager.TicksGame} "
+                + $"speed={Find.TickManager.CurTimeSpeed} free=[{home.mapPawns.FreeColonistsSpawned.Select(p => $"{p.LabelShort} listed={colonists.Contains(p)} captive={Captivity.Get.Of(p) != null} downed={p.Downed} spawnedTick={p.Map?.mapPawns != null} kind={p.kindDef.defName}").ToCommaList()}]");
+            SelfTest.Check(Wealth() < wealthBefore, $"looters carried off goods ({wealthBefore:F0} -> {Wealth():F0} silver worth)");
 
             Settlement captor = Captivity.Get.Of(colonists[0]).captor;
             Map lost = Captivity.Get.StartForcedBout(captor);

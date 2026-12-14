@@ -27,6 +27,7 @@ namespace BloodAndSand
             arena.RefreshOffers();
             SelfTest.Check(arena.offers.Contains(offer), "a routine offer refresh keeps the tournament");
 
+            int prizeArt = offer.rewards.Count(t => t.GetInnerIfMinified().def.defName == "SculptureSmall");
             List<Pawn> pawns = FreeFighters(offer.playerSlots);
             Caravan caravan = ArenaDebug.SendToArena(pawns, arena);
             Map map = ArenaActions.StartBoutNow(arena.Settlement, caravan, arena.offers.IndexOf(offer), pawns);
@@ -44,7 +45,8 @@ namespace BloodAndSand
             SelfTest.Check(home != null, "the champions are back in a caravan");
             SelfTest.Check(pawns.All(p => p.needs.mood.thoughts.memories.GetFirstMemoryOfDef(BS_DefOf.BS_TournamentChampion) != null), "every champion feels the glory");
             int extraPawns = home.PawnsListForReading.Count(p => !pawns.Contains(p));
-            int art = CaravanInventoryUtility.AllInventoryItems(home).Count(t => t.GetInnerIfMinified().def.defName == "SculptureSmall");
+            SelfTest.Info("caravan: " + home.PawnsListForReading.Select(p => $"{p.LabelShort}({p.Faction?.Name}, guest={p.GuestStatus}, champion={pawns.Contains(p)})").ToCommaList());
+            int art = CaravanInventoryUtility.AllInventoryItems(home).Count(t => t.GetInnerIfMinified().def.defName == "SculptureSmall") - prizeArt;
             SelfTest.Check(extraPawns + art == pawns.Count, $"one gift per champion ({extraPawns} pawns, {art} artworks)");
             Return(home);
             yield return Frames(5);

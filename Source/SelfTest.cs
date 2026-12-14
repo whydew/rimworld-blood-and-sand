@@ -52,6 +52,8 @@ namespace BloodAndSand
                 {
                     if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null || LongEventHandler.ShouldWaitForEvent) return;
                     SelfTest.Info($"starting mode '{SelfTest.Mode}'");
+                    // No random incidents: a wanderer joining mid-script changes what the scripts check.
+                    Find.Storyteller.storytellerComps.Clear();
                     script = SelfTestScripts.For(SelfTest.Mode).GetEnumerator();
                 }
                 if (waiting != null)
@@ -125,8 +127,18 @@ namespace BloodAndSand
             WorldObjectComp_Arena.All.Where(a => where == null || where(a))
                 .OrderBy(a => Find.WorldGrid.ApproxDistanceInTiles(Home.Tile, a.parent.Tile)).FirstOrDefault();
 
-        private static List<Pawn> FreeFighters(int n) =>
-            Home.mapPawns.FreeColonistsSpawned.Where(ArenaActions.CanFight).Take(n).ToList();
+        /// <summary>n colonists able to fight, making new ones if the starting colony is short.</summary>
+        private static List<Pawn> FreeFighters(int n)
+        {
+            List<Pawn> list = Home.mapPawns.FreeColonistsSpawned.Where(ArenaActions.CanFight).Take(n).ToList();
+            while (list.Count < n)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, mustBeCapableOfViolence: true));
+                GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(Home.Center, Home, 10), Home);
+                list.Add(p);
+            }
+            return list;
+        }
 
         private static int OfferIndex(WorldObjectComp_Arena arena, BoutOffer offer)
         {
