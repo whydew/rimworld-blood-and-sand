@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThoughtDef>
+    <defName>BS_FacingRenownedGladiator</defName>
+    <workerClass>BloodAndSand.ThoughtWorker_FacingRenowned</workerClass>
+    <stages>
+      <li>
+        <label>facing a renowned gladiator</label>
+        <description>A famous arena fighter stands against us. Their reputation alone makes my hands shake.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+      <li>
+        <label>facing a feared gladiator</label>
+        <description>A world-renowned arena legend is on the field against us. Surviving this feels unlikely.</description>
+        <baseMoodEffect>-15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>BS_FightingBesideLegend</defName>
+    <workerClass>BloodAndSand.ThoughtWorker_BesideLegend</workerClass>
+    <stages>
+      <li>
+        <label>fighting beside a known gladiator</label>
+        <description>A seasoned arena fighter is standing with us in battle. It steadies the nerves.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+      <li>
+        <label>fighting beside a legend</label>
+        <description>A living legend of the arenas fights on our side. No enemy can break us today.</description>
+        <baseMoodEffect>15</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

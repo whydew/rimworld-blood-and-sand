@@ -60,4 +60,8 @@
   <BS_SeriesWon>Your fighters won at {0}: {1} of {2} rounds.</BS_SeriesWon>
   <BS_SeriesLost>Your fighters were beaten at {0}, winning {1} of {2} rounds.</BS_SeriesLost>
   <BS_Payout>Earned:</BS_Payout>
+
+  <BS_InspectRenown>Arena renown: {0}</BS_InspectRenown>
+  <BS_RenownLevel1>Known</BS_RenownLevel1>
+  <BS_RenownLevel2>Feared</BS_RenownLevel2>
 </LanguageData>

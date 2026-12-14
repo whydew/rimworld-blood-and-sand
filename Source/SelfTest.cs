@@ -88,7 +88,7 @@ namespace BloodAndSand
         }
     }
 
-    public static class SelfTestScripts
+    public static partial class SelfTestScripts
     {
         public static IEnumerable<Func<bool>> For(string mode) => mode switch
         {
@@ -97,7 +97,8 @@ namespace BloodAndSand
             "tournament" => Tournament(),
             "loss" => TeamLoss(),
             "beasts" => Beasts(),
-            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts()),
+            "renown" => RenownTest(),
+            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts()).Concat(RenownTest()),
             _ => Unknown(mode),
         };
 
