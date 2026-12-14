@@ -374,6 +374,9 @@ namespace BloodAndSand
             string gifts = won && offer.grand ? Ceremony.Hold(host, fighters, joiners, payout) : null;
             List<string> bonds = won ? Allies.AfterSeries(Arena, fighters, teammates, joiners) : new List<string>();
             Caravan home = ReturnHome(payout, joiners);
+            // After the return, so caravan mates count as witnesses for Ideology precepts.
+            foreach (Pawn p in fighters.Where(p => !p.Dead))
+                Find.HistoryEventsManager.RecordEvent(new HistoryEvent(BS_DefOf.BS_FoughtInArena, p.Named(HistoryEventArgsNames.Doer)));
             string summary = (won ? "BS_SeriesWon" : "BS_SeriesLost").Translate(host.Label, roundsWon, offer.rounds);
             if (!gifts.NullOrEmpty()) summary += "\n\n" + "BS_Ceremony".Translate(host.Label) + "\n" + gifts;
             if (bonds.Count > 0) summary += "\n\n" + "BS_AllyBonds".Translate() + "\n" + bonds.ToLineList("- ");

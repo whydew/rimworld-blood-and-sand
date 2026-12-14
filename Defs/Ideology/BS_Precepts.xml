@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Arena combat: how an ideoligion sees fighting on the sand for coin and glory. Forced bouts don't count. -->
+
+  <HistoryEventDef>
+    <defName>BS_FoughtInArena</defName>
+    <label>fought in an arena</label>
+  </HistoryEventDef>
+
+  <IssueDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_ArenaCombat</defName>
+    <label>arena combat</label>
+    <iconPath>UI/Issues/Execution</iconPath>
+  </IssueDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_ArenaCombat_Shameful</defName>
+    <issue>BS_ArenaCombat</issue>
+    <label>shameful</label>
+    <description>Spilling blood for a crowd's amusement is degrading. Those who fight in arenas shame themselves and us.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>1000</displayOrderInImpact>
+    <conflictingMemes>
+      <li>Raider</li>
+      <li>PainIsVirtue</li>
+    </conflictingMemes>
+    <comps>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>BS_FoughtInArena</eventDef>
+        <thought>BS_FoughtInArena_Shameful</thought>
+      </li>
+      <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>BS_FoughtInArena</eventDef>
+        <thought>BS_FoughtInArena_Know_Shameful</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_ArenaCombat_Neutral</defName>
+    <issue>BS_ArenaCombat</issue>
+    <label>don't care</label>
+    <description>Fighting in an arena is a job like any other.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>1000</displayOrderInImpact>
+    <defaultSelectionWeight>1</defaultSelectionWeight>
+  </PreceptDef>
+
+  <PreceptDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_ArenaCombat_Glorious</defName>
+    <issue>BS_ArenaCombat</issue>
+    <label>glorious</label>
+    <description>The sand is where warriors prove themselves. Every bout fought honors us all.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>0</displayOrderInIssue>
+    <displayOrderInImpact>1000</displayOrderInImpact>
+    <associatedMemes>
+      <li>Raider</li>
+      <li>PainIsVirtue</li>
+      <li>Supremacist</li>
+    </associatedMemes>
+    <comps>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>BS_FoughtInArena</eventDef>
+        <thought>BS_FoughtInArena_Glorious</thought>
+      </li>
+      <li Class="PreceptComp_KnowsMemoryThought">
+        <eventDef>BS_FoughtInArena</eventDef>
+        <thought>BS_FoughtInArena_Know_Glorious</thought>
+      </li>
+      <li Class="PreceptComp_DevelopmentPoints">
+        <eventDef>BS_FoughtInArena</eventDef>
+        <eventLabel>fought in an arena</eventLabel>
+        <points>1</points>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_FoughtInArena_Glorious</defName>
+    <durationDays>6</durationDays>
+    <stages>
+      <li>
+        <label>fought on the sand</label>
+        <description>I fought in the arena and the crowd roared. This is what warriors live for.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_FoughtInArena_Know_Glorious</defName>
+    <durationDays>6</durationDays>
+    <stages>
+      <li>
+        <label>one of us fought on the sand</label>
+        <description>One of ours fought in an arena. Glory to them, and to us.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_FoughtInArena_Shameful</defName>
+    <durationDays>6</durationDays>
+    <stages>
+      <li>
+        <label>fought for a crowd</label>
+        <description>I bled for the amusement of strangers. I feel cheap.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef MayRequire="Ludeon.RimWorld.Ideology">
+    <defName>BS_FoughtInArena_Know_Shameful</defName>
+    <durationDays>6</durationDays>
+    <stages>
+      <li>
+        <label>one of us fought for a crowd</label>
+        <description>One of ours fought in an arena like a hired dog. Shameful.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

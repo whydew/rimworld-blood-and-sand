@@ -9,3 +9,4 @@
 - 2026-12-13: M3 Renown built (Source/Renown.cs, Defs/Thoughts/BS_Renown.xml, Source/RenownDebug.cs, Source/SelfTestRenown.cs): cached renown tiers from Rankings, combat mood thoughts via DangerWatcher, Pawn.GetInspectString postfix, debug action, and self-test (`-Mode renown` 19/19 pass; `-Mode all` 95/95 pass, 0 errors).
 - 2026-12-13: Merged Renown (Gemini). Integrated `all`: 126/126, no errors. Test fixes: quiet storyteller during self-tests, extra fighters generated when short, edge-spawned raiders, wealth-based looter check.
 - 2026-12-13: M3 AI teammates (Source/Allies.cs): per-arena ally pool, +12 opinion memory and +2 goodwill per round won together, bonded allies may convert (Ideology) or join. `allies` 8/8 core, 9/9 DLC.
+- 2026-12-13: M4 Ideology arena precept (Defs/Ideology/BS_Precepts.xml): issue 'arena combat' glorious/don't care/shameful, HistoryEvent BS_FoughtInArena on voluntary series. `precept` 4/4 DLC, skips cleanly on core.
