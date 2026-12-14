@@ -105,8 +105,7 @@ namespace BloodAndSand
             MapComponent_ArenaBout bout = MapComponent_ArenaBout.Of(lost);
             SelfTest.Check(bout.fighters.Count == colonists.Count && bout.opponents.Count == colonists.Count, "the whole colony fights together, against as many");
             bout.offer.deathChance = 0f;
-            yield return Frames(30);
-            ArenaDebug.DownAll(bout.SideA);
+            ArenaDebug.DownAll(bout.SideA); // at once: a few frames of real fighting can kill someone
             yield return () => !Find.Maps.Contains(lost);
             SelfTest.Check(colonists.All(p => Captivity.Get.Of(p) != null && !p.Dead), "after a spared loss they are still captives");
 
