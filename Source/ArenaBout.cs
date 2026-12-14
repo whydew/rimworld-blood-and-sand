@@ -114,10 +114,8 @@ namespace BloodAndSand
             }
             if (offer.format == BoutFormat.Team && Arena.HostFriendly)
             {
-                for (int n = fighters.Count; n < offer.playerSlots; n++)
+                foreach (Pawn mate in Allies.Draw(Arena, offer.playerSlots - fighters.Count))
                 {
-                    Pawn mate = Gladiators.GenerateFighter(host.Faction);
-                    if (mate == null) break;
                     teammates.Add(mate);
                     GenSpawn.Spawn(mate, starts[i++ % starts.Count], map);
                 }
@@ -235,7 +233,7 @@ namespace BloodAndSand
         {
             RemoveLords();
             lastRoundWon = playerWon;
-            if (playerWon) roundsWon++;
+            if (playerWon) { roundsWon++; Allies.Bond(host, fighters, teammates); }
             Rankings.Get.RecordRound(Arena, SideA.Where(p => p.RaceProps.Humanlike), opponents.Where(p => p.RaceProps.Humanlike), playerWon);
             pendingFates.Clear();
             if (playerWon)
@@ -343,7 +341,7 @@ namespace BloodAndSand
             {
                 mate.DeSpawn();
                 Gladiators.HealFully(mate);
-                Find.WorldPawns.PassToWorld(mate);
+                Find.WorldPawns.PassToWorld(mate, PawnDiscardDecideMode.KeepForever);
             }
             var payout = new List<Thing>();
             RestoreFighters(payout);
@@ -366,9 +364,11 @@ namespace BloodAndSand
             offer.DestroyRewards();
             var joiners = new List<Pawn>();
             string gifts = won && offer.grand ? Ceremony.Hold(host, fighters, joiners, payout) : null;
+            List<string> bonds = won ? Allies.AfterSeries(Arena, fighters, teammates, joiners) : new List<string>();
             Caravan home = ReturnHome(payout, joiners);
             string summary = (won ? "BS_SeriesWon" : "BS_SeriesLost").Translate(host.Label, roundsWon, offer.rounds);
             if (!gifts.NullOrEmpty()) summary += "\n\n" + "BS_Ceremony".Translate(host.Label) + "\n" + gifts;
+            if (bonds.Count > 0) summary += "\n\n" + "BS_AllyBonds".Translate() + "\n" + bonds.ToLineList("- ");
             List<Thing> earned = payout.Where(t => !(t is Corpse)).ToList();
             if (earned.Count > 0) summary += "\n\n" + "BS_Payout".Translate() + "\n" + earned.Select(t => t.LabelCap.ToString()).ToLineList("- ");
             Find.LetterStack.ReceiveLetter(won ? "BS_SeriesWonLabel".Translate() : "BS_SeriesLostLabel".Translate(), summary,
