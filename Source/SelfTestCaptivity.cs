@@ -114,14 +114,14 @@ namespace BloodAndSand
             Captivity.DemandMoreFightsChance = 0f;
             Map won = Captivity.Get.StartForcedBout(captor);
             bout = MapComponent_ArenaBout.Of(won);
-            yield return Frames(30);
             ArenaDebug.DownAll(bout.opponents);
             yield return () => bout.stage != BoutStage.Fighting;
             foreach (PendingFate f in bout.pendingFates.ToList()) ArenaActions.ResolveFate(won, f.pawn, LoserFate.Execute);
             yield return () => !Find.Maps.Contains(won);
             Captivity.DemandMoreFightsChance = 0.3f;
             Caravan freed = CaravanUtility.GetCaravan(colonists[0]);
-            SelfTest.Check(freed != null && colonists.All(freed.ContainsPawn), "the colony won its freedom and travels together");
+            if (!SelfTest.Check(freed != null && colonists.All(freed.ContainsPawn), "the colony won its freedom and travels together"))
+                SelfTest.Info(colonists.Select(p => $"{p.LabelShort}: dead={p.Dead} captive={Captivity.Get.Of(p)?.wins}/{Captivity.Get.Of(p)?.winsNeeded} caravan={CaravanUtility.GetCaravan(p)?.Label} spawned={p.Spawned} faction={p.Faction?.Name} guest={p.GuestStatus}").ToCommaList());
             SelfTest.Check(!Captivity.Get.AnyAlive && !Find.GameEnder.gameEnding, "no captives left, and the game goes on");
             Return(freed);
             yield return Frames(5);
