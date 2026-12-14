@@ -59,6 +59,7 @@ namespace BloodAndSand
                             continue;
                         case ArenaLayoutDef.Spectator:
                             map.terrainGrid.SetTerrain(c, layout.standTerrain);
+                            ArenaAudience.PlaceSeat(map, c, layout.style);
                             continue;
                     }
                     ArenaGlyph glyph = layout.Glyph(symbol);

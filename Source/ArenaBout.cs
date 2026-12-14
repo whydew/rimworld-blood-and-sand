@@ -57,6 +57,7 @@ namespace BloodAndSand
         public int roundStartTick;
         public bool lastRoundWon;
         public List<Pawn> fighters = new List<Pawn>();
+        public List<Pawn> spectators = new List<Pawn>();
         public List<Pawn> teammates = new List<Pawn>();
         public List<Pawn> opponents = new List<Pawn>();
         public List<Pawn> captives = new List<Pawn>();
@@ -122,6 +123,7 @@ namespace BloodAndSand
                     GenSpawn.Spawn(mate, starts[i++ % starts.Count], map);
                 }
             }
+            ArenaAudience.SeatGuests(this, map, spectators);
             StartRound();
         }
 
@@ -339,6 +341,12 @@ namespace BloodAndSand
         private void Finish(bool won)
         {
             stage = BoutStage.Done;
+            foreach (Pawn guest in spectators.Where(p => p.Spawned))
+            {
+                guest.DeSpawn();
+                Find.WorldPawns.PassToWorld(guest);
+            }
+            spectators.Clear();
             foreach (Pawn mate in teammates.Where(p => p.Spawned))
             {
                 mate.DeSpawn();
@@ -458,6 +466,7 @@ namespace BloodAndSand
             Scribe_Values.Look(ref roundStartTick, "roundStartTick");
             Scribe_Values.Look(ref lastRoundWon, "lastRoundWon");
             Scribe_Collections.Look(ref fighters, "fighters", LookMode.Reference);
+            Scribe_Collections.Look(ref spectators, "spectators", LookMode.Reference);
             Scribe_Collections.Look(ref teammates, "teammates", LookMode.Reference);
             Scribe_Collections.Look(ref opponents, "opponents", LookMode.Reference);
             Scribe_Collections.Look(ref captives, "captives", LookMode.Reference);
@@ -468,6 +477,10 @@ namespace BloodAndSand
             Scribe_Collections.Look(ref ownWeapons, "ownWeapons", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                spectators ??= new List<Pawn>();
+                spectators.RemoveAll(p => p == null);
+                // Older saves used smaller margins around the same centered fighting floor.
+                if (layout != null) origin = map.Center - new IntVec3(layout.Width / 2, 0, layout.Height / 2);
                 fighters ??= new List<Pawn>(); teammates ??= new List<Pawn>(); opponents ??= new List<Pawn>();
                 captives ??= new List<Pawn>(); held ??= new List<Pawn>(); pendingFates ??= new List<PendingFate>();
                 savedResponses ??= new List<HostilityResponseMode>();

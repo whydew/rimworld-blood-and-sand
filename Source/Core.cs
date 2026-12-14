@@ -23,6 +23,7 @@ namespace BloodAndSand
         public static FactionDef BS_Gladiators;
         public static MapGeneratorDef BS_ArenaMap;
         public static DutyDef BS_ArenaFight;
+        public static JobDef BS_WatchBout;
         public static HistoryEventDef BS_ArenaVictory;
         public static HistoryEventDef BS_DefiedHost;
         public static ThoughtDef BS_TournamentChampion;

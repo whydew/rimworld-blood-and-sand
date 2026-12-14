@@ -106,4 +106,12 @@
     <letterDef>PositiveEvent</letterDef>
   </IncidentDef>
 
+  <JobDef>
+    <defName>BS_WatchBout</defName>
+    <driverClass>BloodAndSand.JobDriver_WatchBout</driverClass>
+    <reportString>Watching the bout.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <sleepCanInterrupt>false</sleepCanInterrupt>
+    <suspendable>false</suspendable>
+  </JobDef>
 </Defs>

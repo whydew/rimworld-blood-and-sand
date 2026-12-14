@@ -30,35 +30,54 @@
         <symbol>+</symbol>
         <terrain>TileGranite</terrain>
       </li>
+      <li>
+        <symbol>d</symbol>
+        <terrain>TileGranite</terrain>
+      </li>
+      <li>
+        <symbol>t</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>TorchLamp</thing>
+      </li>
+      <li>
+        <symbol>p</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>Column</thing>
+        <stuff>BlocksMarble</stuff>
+      </li>
     </legend>
     <rows>
-      <li>_______________________________</li>
-      <li>_______________________________</li>
-      <li>_____SSSSSSS_SS_SS_SSSSSSS_____</li>
-      <li>_____SSSSSSS_SS_SS_SSSSSSS_____</li>
-      <li>____#######################____</li>
-      <li>___##.....................##___</li>
-      <li>__##.......................##__</li>
-      <li>__#.........................#__</li>
-      <li>__#.........................#__</li>
-      <li>__#.........................#__</li>
-      <li>__#++++C+++C+++C+++C+++C++++#__</li>
-      <li>__#+++++++++++++++++++++++++#__</li>
-      <li>__#..AA.................BB..#__</li>
-      <li>__#..AA.................BB..#__</li>
-      <li>__#..AA.................BB..#__</li>
-      <li>__#+++++++++++++++++++++++++#__</li>
-      <li>__#++++C+++C+++C+++C+++C++++#__</li>
-      <li>__#.........................#__</li>
-      <li>__#.........................#__</li>
-      <li>__#.........................#__</li>
-      <li>__##.......................##__</li>
-      <li>___##.....................##___</li>
-      <li>____#######################____</li>
-      <li>_____SSSSSSS_SS_SS_SSSSSSS_____</li>
-      <li>_____SSSSSSS_SS_SS_SSSSSSS_____</li>
-      <li>_______________________________</li>
-      <li>_______________________________</li>
+      <li>___________________________________</li>
+      <li>___________p_____p_____p___________</li>
+      <li>______SSSSSdSSSSSdSSSSSdSSSSS______</li>
+      <li>______ddddddddddddddddddddddd______</li>
+      <li>______SSSSStSSSSStSSSSStSSSSS______</li>
+      <li>______SSSSSdSSSSSdSSSSSdSSSSS______</li>
+      <li>______#######################______</li>
+      <li>_____##.....................##_____</li>
+      <li>____##.......................##____</li>
+      <li>____#.........................#____</li>
+      <li>____#.........................#____</li>
+      <li>____#.........................#____</li>
+      <li>_dSS#++++C+++C+++C+++C+++C++++#SSd_</li>
+      <li>_dSS#+++++++++++++++++++++++++#SSd_</li>
+      <li>_dSS#..AA.................BB..#SSd_</li>
+      <li>_dtd#..AA.................BB..#dtd_</li>
+      <li>_dSS#..AA.................BB..#SSd_</li>
+      <li>_dSS#+++++++++++++++++++++++++#SSd_</li>
+      <li>_dSS#++++C+++C+++C+++C+++C++++#SSd_</li>
+      <li>____#.........................#____</li>
+      <li>____#.........................#____</li>
+      <li>____#.........................#____</li>
+      <li>____##.......................##____</li>
+      <li>_____##.....................##_____</li>
+      <li>______#######################______</li>
+      <li>______SSSSSdSSSSSdSSSSSdSSSSS______</li>
+      <li>______SSSSStSSSSStSSSSStSSSSS______</li>
+      <li>______ddddddddddddddddddddddd______</li>
+      <li>______SSSSSdSSSSSdSSSSSdSSSSS______</li>
+      <li>___________p_____p_____p___________</li>
+      <li>___________________________________</li>
     </rows>
   </BloodAndSand.ArenaLayoutDef>
   <BloodAndSand.ArenaLayoutDef>
@@ -91,47 +110,66 @@
         <symbol>+</symbol>
         <terrain>TileGranite</terrain>
       </li>
+      <li>
+        <symbol>d</symbol>
+        <terrain>TileGranite</terrain>
+      </li>
+      <li>
+        <symbol>t</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>TorchLamp</thing>
+      </li>
+      <li>
+        <symbol>p</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>Column</thing>
+        <stuff>BlocksMarble</stuff>
+      </li>
     </legend>
     <rows>
-      <li>___________________________________</li>
-      <li>___________________________________</li>
-      <li>________SSSSSS_SS_SS_SSSSSS________</li>
-      <li>_______SSSSSSS_SS_SS_SSSSSSS_______</li>
-      <li>______SS###################SS______</li>
-      <li>_____SS##.................##SS_____</li>
-      <li>_____S##...................##S_____</li>
-      <li>_____##.+..C...........C..+.##_____</li>
-      <li>____##...+...............+...##____</li>
-      <li>___##.....+......+......+.....##___</li>
-      <li>__##....C..+..C.+++.C..+..C....##__</li>
-      <li>__#.........+..++.++..+.........#__</li>
-      <li>__#..........+++...+++..........#__</li>
-      <li>__#........C.++.....++.C........#__</li>
-      <li>__#.........++.+...+.++.........#__</li>
-      <li>__#...AA...++...###...++...BB...#__</li>
-      <li>__#...AA..++....###....++..BB...#__</li>
-      <li>__#...AA...++...###...++...BB...#__</li>
-      <li>__#.........++.+...+.++.........#__</li>
-      <li>__#........C.++.....++.C........#__</li>
-      <li>__#..........+++...+++..........#__</li>
-      <li>__#.........+..++.++..+.........#__</li>
-      <li>__##....C..+..C.+++.C..+..C....##__</li>
-      <li>___##.....+......+......+.....##___</li>
-      <li>____##...+...............+...##____</li>
-      <li>_____##.+..C...........C..+.##_____</li>
-      <li>_____S##...................##S_____</li>
-      <li>_____SS##.................##SS_____</li>
-      <li>______SS###################SS______</li>
-      <li>_______SSSSSSS_SS_SS_SSSSSSS_______</li>
-      <li>________SSSSSS_SS_SS_SSSSSS________</li>
-      <li>___________________________________</li>
-      <li>___________________________________</li>
+      <li>_______________________________________</li>
+      <li>_____________p_____p_____p_____________</li>
+      <li>__________SSSdSSSSSdSSSSSdSSS__________</li>
+      <li>_________SdddddddddddddddddddS_________</li>
+      <li>_______pSdSSStSSSSStSSSSStSSSdSp_______</li>
+      <li>_______ddSSSSdSSSSSdSSSSSdSSSSdd_______</li>
+      <li>______SdSS###################SSdS______</li>
+      <li>______dtS##.................##Std______</li>
+      <li>______Sd##...................##dS______</li>
+      <li>______S##.+..C...........C..+.##S______</li>
+      <li>______##...+...............+...##______</li>
+      <li>_____##.....+......+......+.....##_____</li>
+      <li>____##....C..+..C.+++.C..+..C....##____</li>
+      <li>____#.........+..++.++..+.........#____</li>
+      <li>____#..........+++...+++..........#____</li>
+      <li>_dSS#........C.++.....++.C........#SSd_</li>
+      <li>_dSS#.........++.+...+.++.........#SSd_</li>
+      <li>_dSS#...AA...++...###...++...BB...#SSd_</li>
+      <li>_dtd#...AA..++....###....++..BB...#dtd_</li>
+      <li>_dSS#...AA...++...###...++...BB...#SSd_</li>
+      <li>_dSS#.........++.+...+.++.........#SSd_</li>
+      <li>_dSS#........C.++.....++.C........#SSd_</li>
+      <li>____#..........+++...+++..........#____</li>
+      <li>____#.........+..++.++..+.........#____</li>
+      <li>____##....C..+..C.+++.C..+..C....##____</li>
+      <li>_____##.....+......+......+.....##_____</li>
+      <li>______##...+...............+...##______</li>
+      <li>______S##.+..C...........C..+.##S______</li>
+      <li>______Sd##...................##dS______</li>
+      <li>______dtS##.................##Std______</li>
+      <li>______SdSS###################SSdS______</li>
+      <li>_______ddSSSSdSSSSSdSSSSSdSSSSdd_______</li>
+      <li>_______pSdSSStSSSSStSSSSStSSSdSp_______</li>
+      <li>_________SdddddddddddddddddddS_________</li>
+      <li>__________SSSdSSSSSdSSSSSdSSS__________</li>
+      <li>_____________p_____p_____p_____________</li>
+      <li>_______________________________________</li>
     </rows>
   </BloodAndSand.ArenaLayoutDef>
   <BloodAndSand.ArenaLayoutDef>
     <defName>BS_Arena_Empire_CrownOfNoon</defName>
     <label>Crown of Noon</label>
-    <description>A golden diamond lies at the heart of a double colonnade.</description>
+    <description>A gilded star blossoms across a marble court encircled by silver walks, columned galleries and four ceremonial porticos.</description>
     <style>Empire</style>
     <capital>true</capital>
     <floorTerrain>TileMarble</floorTerrain>
@@ -162,59 +200,106 @@
         <symbol>g</symbol>
         <terrain>GoldTile</terrain>
       </li>
+      <li>
+        <symbol>d</symbol>
+        <terrain>TileGranite</terrain>
+      </li>
+      <li>
+        <symbol>t</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>TorchLamp</thing>
+      </li>
+      <li>
+        <symbol>p</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>Column</thing>
+        <stuff>BlocksMarble</stuff>
+      </li>
+      <li>
+        <symbol>r</symbol>
+        <terrain>TileGranite</terrain>
+        <thing>Wall</thing>
+        <stuff>BlocksGranite</stuff>
+      </li>
+      <li>
+        <symbol>m</symbol>
+        <terrain>TileMarble</terrain>
+      </li>
+      <li>
+        <symbol>v</symbol>
+        <terrain>TileSlate</terrain>
+      </li>
+      <li>
+        <symbol>l</symbol>
+        <terrain>SilverTile</terrain>
+      </li>
     </legend>
     <rows>
-      <li>_______________________________________________________</li>
-      <li>___________SSSSSSSS_SSSSSSS_SSSSSSS_SSSSSSSS___________</li>
-      <li>__________SSSSSSSSS_SSSSSSS_SSSSSSS_SSSSSSSSS__________</li>
-      <li>_________SSSSSSSSSS_SSSSSSS_SSSSSSS_SSSSSSSSSS_________</li>
-      <li>________SSS#################################SSS________</li>
-      <li>_______SSS##...............+...............##SSS_______</li>
-      <li>______SSS##................+................##SSS______</li>
-      <li>_____SSS##.................+.................##SSS_____</li>
-      <li>_____SS##..................+..................##SS_____</li>
-      <li>_____S##...................+...................##S_____</li>
-      <li>_____##....................+....................##_____</li>
-      <li>____##....................+g+....................##____</li>
-      <li>___##....................+g+g+....................##___</li>
-      <li>__##........C....C....C.+g+C+g+.C....C....C........##__</li>
-      <li>__#....................+g+.+.+g+....................#__</li>
-      <li>__#...................+g+..+..+g+...................#__</li>
-      <li>__#..................+g+...+...+g+..................#__</li>
-      <li>__#.................+g+....C....+g+.................#__</li>
-      <li>__#................+g+....+g+....+g+................#__</li>
-      <li>__#.....C.........+g+....+g+g+....+g+.........C.....#__</li>
-      <li>__#.........C....Cg+..C.+g+++g+.C..+gC....C.........#__</li>
-      <li>__#.............+g+....+g+.+.+g+....+g+.............#__</li>
-      <li>__#............+g+....+g+..+..+g+....+g+............#__</li>
-      <li>__#...........+g+....+g+...g...+g+....+g+...........#__</li>
-      <li>__#.....AA...+g+....+g+...ggg...+g+....+g+...BB.....#__</li>
-      <li>__#+++++AA+++g++++++g++++ggggg++++g++++++g+++BB+++++#__</li>
-      <li>__#.....AA...+g+....+g+...ggg...+g+....+g+...BB.....#__</li>
-      <li>__#...........+g+....+g+...g...+g+....+g+...........#__</li>
-      <li>__#............+g+....+g+..+..+g+....+g+............#__</li>
-      <li>__#.............+g+....+g+.+.+g+....+g+.............#__</li>
-      <li>__#.........C....Cg+..C.+g+++g+.C..+gC....C.........#__</li>
-      <li>__#.....C.........+g+....+g+g+....+g+.........C.....#__</li>
-      <li>__#................+g+....+g+....+g+................#__</li>
-      <li>__#.................+g+....C....+g+.................#__</li>
-      <li>__#..................+g+...+...+g+..................#__</li>
-      <li>__#...................+g+..+..+g+...................#__</li>
-      <li>__#....................+g+.+.+g+....................#__</li>
-      <li>__##........C....C....C.+g+C+g+.C....C....C........##__</li>
-      <li>___##....................+g+g+....................##___</li>
-      <li>____##....................+g+....................##____</li>
-      <li>_____##....................+....................##_____</li>
-      <li>_____S##...................+...................##S_____</li>
-      <li>_____SS##..................+..................##SS_____</li>
-      <li>_____SSS##.................+.................##SSS_____</li>
-      <li>______SSS##................+................##SSS______</li>
-      <li>_______SSS##...............+...............##SSS_______</li>
-      <li>________SSS#################################SSS________</li>
-      <li>_________SSSSSSSSSS_SSSSSSS_SSSSSSS_SSSSSSSSSS_________</li>
-      <li>__________SSSSSSSSS_SSSSSSS_SSSSSSS_SSSSSSSSS__________</li>
-      <li>___________SSSSSSSS_SSSSSSS_SSSSSSS_SSSSSSSS___________</li>
-      <li>_______________________________________________________</li>
+      <li>_____________________________________________________________________</li>
+      <li>___pgpgpgp_________________________________________________pgpgpgp___</li>
+      <li>___mmmlmmm_________gg_____gg_____ggg_____gg_____gg_________mmmlmmm___</li>
+      <li>_pmgmmgmmgmp______rlgrrprrlgrrprrlglrrprrglrrprrglr______pmgmmgmmgmp_</li>
+      <li>_gmmtglgtmmg_____rltgllglltgllglltgtllgllgtllgllgtlr_____gmmtglgtmmg_</li>
+      <li>_pmmgvlvgmmp____plSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSlp____pmmgvlvgmmp_</li>
+      <li>_glgllpllglgg__rgSSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSSgr__gglgllpllglg_</li>
+      <li>_pmmgvlvgmmpmgrlSSdpgdddddpgdddddpgpdddddgpdddddgpdSSlrgmpmmgvlvgmmp_</li>
+      <li>_gmmtglgtmmggglSSdSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSdSSlgggmmtglgtmmg_</li>
+      <li>_pmgmmgmmgmplgSSdSSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSSdSSglpmgmmgmmgmp_</li>
+      <li>___mmmlmmm__tgSdSSltgllglltgllglltgtllgllgtllgllgtlSSdSgt__mmmlmmm___</li>
+      <li>___pgpgpgp__lgdSSl#################################lSSdgl__pgpgpgp___</li>
+      <li>____________lgSSg##+++++++++++++++++++++++++++++++##gSSgl____________</li>
+      <li>____________pgSl##+ggggggggggggggggggggggggggggggg+##lSgp____________</li>
+      <li>____________lgl##+gvlvvvlvvvlvvvlvvvlvvvlvvvlvvvlvg+##lgl____________</li>
+      <li>____________lg##+gvlvvvlvvvlvvvlvvvvvlvvvlvvvlvvvlvg+##gl____________</li>
+      <li>____________t##+gvl......gg.......l.......gg......lvg+##t____________</li>
+      <li>____________##+gvl......gg........l........gg......lvg+##____________</li>
+      <li>___________##+gvl......gg....ggggggggggg....gg......lvg+##___________</li>
+      <li>__________##+gvl......gg...gg+++++g+++++gg...gg......lvg+##__________</li>
+      <li>_________##+gvl.g..C.gg.C.g++CllllCllllC++g.C.gg.C..g.lvg+##_________</li>
+      <li>_________#+gvl......gg..gg++lllllglglllll++gg..gg......lvg+#_________</li>
+      <li>_________#+glv.....gg..gg+llllvvvglgvvvllll+gg..gg.....vlg+#_________</li>
+      <li>_rlSSdSSl#+gvv....gg...g+gglvvvvgglggvvvvlgg+g...gg....vvg+#lSSdSSlr_</li>
+      <li>_ltllpllt#+gvv...gg...g+lgggggggg+C+ggggggggl+g...gg...vvg+#tllplltl_</li>
+      <li>_gggggggg#+gvl..gg...g++llgllgggg+l+ggggllgll++g...gg..lvg+#gggggggg_</li>
+      <li>_rlSSdSSl#+glv.Cg....g+llvgll++g++l++g++llgvll+g....gC.vlg+#lSSdSSlr_</li>
+      <li>_rlSSdSSl#+gvv++++.Cg++lCvgg+C++++l++++C+ggvCl++gC.++++vvg+#lSSdSSlr_</li>
+      <li>_pgSSdSSg#+gvv++g+..g+llvvgg++l+++l+++l++ggvvll+g..+g++vvg+#gSSdSSgp_</li>
+      <li>_rlSSdSSl#+gvl+g+g..g+llvvggg++lllllll++gggvvll+g..g+g+lvg+#lSSdSSlr_</li>
+      <li>_rlSSdSSl#+glvg+++..g+llvggg+++lvvvvvl+++gggvll+g..+++gvlg+#lSSdSSlr_</li>
+      <li>_ltllpllt#+gvv+AA+..g+lggg+++++lvgggvl+++++gggl+g..+BB+vvg+#tllplltl_</li>
+      <li>_gggggggg#+gvv+AA+llggglllllllllvgggvlllllllllgggll+BB+vvg+#gggggggg_</li>
+      <li>_ltllpllt#+gvv+AA+..g+lggg+++++lvgggvl+++++gggl+g..+BB+vvg+#tllplltl_</li>
+      <li>_rlSSdSSl#+glvg+++..g+llvggg+++lvvvvvl+++gggvll+g..+++gvlg+#lSSdSSlr_</li>
+      <li>_rlSSdSSl#+gvl+g+g..g+llvvggg++lllllll++gggvvll+g..g+g+lvg+#lSSdSSlr_</li>
+      <li>_pgSSdSSg#+gvv++g+..g+llvvgg++l+++l+++l++ggvvll+g..+g++vvg+#gSSdSSgp_</li>
+      <li>_rlSSdSSl#+gvv++++.Cg++lCvgg+C++++l++++C+ggvCl++gC.++++vvg+#lSSdSSlr_</li>
+      <li>_rlSSdSSl#+glv.Cg....g+llvgll++g++l++g++llgvll+g....gC.vlg+#lSSdSSlr_</li>
+      <li>_gggggggg#+gvl..gg...g++llgllgggg+l+ggggllgll++g...gg..lvg+#gggggggg_</li>
+      <li>_ltllpllt#+gvv...gg...g+lgggggggg+C+ggggggggl+g...gg...vvg+#tllplltl_</li>
+      <li>_rlSSdSSl#+gvv....gg...g+gglvvvvgglggvvvvlgg+g...gg....vvg+#lSSdSSlr_</li>
+      <li>_________#+glv.....gg..gg+llllvvvglgvvvllll+gg..gg.....vlg+#_________</li>
+      <li>_________#+gvl......gg..gg++lllllglglllll++gg..gg......lvg+#_________</li>
+      <li>_________##+gvl.g..C.gg.C.g++CllllCllllC++g.C.gg.C..g.lvg+##_________</li>
+      <li>__________##+gvl......gg...gg+++++g+++++gg...gg......lvg+##__________</li>
+      <li>___________##+gvl......gg....ggggggggggg....gg......lvg+##___________</li>
+      <li>____________##+gvl......gg........l........gg......lvg+##____________</li>
+      <li>____________t##+gvl......gg.......l.......gg......lvg+##t____________</li>
+      <li>____________lg##+gvlvvvlvvvlvvvlvvvvvlvvvlvvvlvvvlvg+##gl____________</li>
+      <li>____________lgl##+gvlvvvlvvvlvvvlvvvlvvvlvvvlvvvlvg+##lgl____________</li>
+      <li>____________pgSl##+ggggggggggggggggggggggggggggggg+##lSgp____________</li>
+      <li>____________lgSSg##+++++++++++++++++++++++++++++++##gSSgl____________</li>
+      <li>___pgpgpgp__lgdSSl#################################lSSdgl__pgpgpgp___</li>
+      <li>___mmmlmmm__tgSdSSltgllglltgllglltgtllgllgtllgllgtlSSdSgt__mmmlmmm___</li>
+      <li>_pmgmmgmmgmplgSSdSSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSSdSSglpmgmmgmmgmp_</li>
+      <li>_gmmtglgtmmggglSSdSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSdSSlgggmmtglgtmmg_</li>
+      <li>_pmmgvlvgmmpmgrlSSdpgdddddpgdddddpgpdddddgpdddddgpdSSlrgmpmmgvlvgmmp_</li>
+      <li>_glgllpllglgg__rgSSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSSgr__gglgllpllglg_</li>
+      <li>_pmmgvlvgmmp____plSlgSSSSSlgSSSSSlglSSSSSglSSSSSglSlp____pmmgvlvgmmp_</li>
+      <li>_gmmtglgtmmg_____rltgllglltgllglltgtllgllgtllgllgtlr_____gmmtglgtmmg_</li>
+      <li>_pmgmmgmmgmp______rlgrrprrlgrrprrlglrrprrglrrprrglr______pmgmmgmmgmp_</li>
+      <li>___mmmlmmm_________gg_____gg_____ggg_____gg_____gg_________mmmlmmm___</li>
+      <li>___pgpgpgp_________________________________________________pgpgpgp___</li>
+      <li>_____________________________________________________________________</li>
     </rows>
   </BloodAndSand.ArenaLayoutDef>
 </Defs>

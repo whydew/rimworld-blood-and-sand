@@ -159,6 +159,9 @@ namespace BloodAndSand
                 List<IntVec3> a = bout.CellsOf(ArenaLayoutDef.SideA).ToList();
                 List<IntVec3> b = bout.CellsOf(ArenaLayoutDef.SideB).ToList();
                 List<IntVec3> s = bout.CellsOf(ArenaLayoutDef.Spectator).ToList();
+                SelfTest.Check(s.Count >= (layout.capital ? 300 : 100) && s.All(c =>
+                    c.GetEdifice(map) is Building seat && seat.def.building.isSittable &&
+                    seat.Rotation == ArenaAudience.Facing(c, bout.Center)), $"{layout.defName}: {s.Count} inward-facing seats");
                 var parms = TraverseParms.For(TraverseMode.PassDoors);
                 SelfTest.Check(a.Concat(b).All(c => c.Standable(map)), $"{layout.defName}: every start cell is standable");
                 SelfTest.Check(map.reachability.CanReach(a[0], b[0], PathEndMode.OnCell, parms), $"{layout.defName}: sides can reach each other");
@@ -195,7 +198,12 @@ namespace BloodAndSand
             SelfTest.Check(bout.opponents.Count == 1 && bout.opponents[0].Spawned, "one opponent is on the sand");
             SelfTest.Check(bout.opponents[0].HostileTo(fighter), "the opponent is hostile to the fighter");
             SelfTest.Check(map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingArtificial).Count > 0, "the arena was built");
-                        float dealt = fighter.records.GetValue(RecordDefOf.DamageDealt);
+            var guests = bout.spectators.ToList();
+            yield return Frames(5);
+            SelfTest.Check(guests.Count >= 24 && guests.All(p => p.Spawned && p.Faction == arena.Host &&
+                p.CurJobDef == BS_DefOf.BS_WatchBout && p.Position.GetEdifice(map)?.def.building.isSittable == true),
+                $"{guests.Count} host spectators watch from their seats");
+            float dealt = fighter.records.GetValue(RecordDefOf.DamageDealt);
             FastForward();
             yield return () => bout.stage != BoutStage.Fighting;
             SelfTest.Check(fighter.records.GetValue(RecordDefOf.DamageDealt) > dealt, "the undrafted fighter fought back");
@@ -203,6 +211,7 @@ namespace BloodAndSand
             SelfTest.Check(Find.TickManager.TicksGame - bout.roundStartTick < MapComponent_ArenaBout.RoundTimeoutTicks, "the fighters fought it out before the timeout");
             foreach (PendingFate f in bout.pendingFates.ToList()) ArenaActions.ResolveFate(map, f.pawn, LoserFate.Release);
             yield return () => !Find.Maps.Contains(map);
+            SelfTest.Check(guests.All(p => !p.Spawned), "the audience left after the bout");
             SelfTest.Check(fighter.Dead || caravan.ContainsPawn(fighter), "the fighter is back in the caravan");
             SelfTest.Check(fighter.Dead || fighter.playerSettings.hostilityResponse == HostilityResponseMode.Flee, "the fighter's own hostility response is restored");
             SelfTest.Check(!lent || fighter.equipment?.Primary == null || fighter.Dead, "the lent weapon was taken back");

@@ -2,46 +2,50 @@
 
 Read each grid west to east, starting at the north edge. Each side has six starting cells, with `A` in the west and `B` in the east. `S` marks spectator places outside the continuous wall (`#`). `_` is empty ground and `.` is the main fighting surface.
 
+Each bank of bleachers faces the pit. Tribal hosts set out wooden stools, pirates bolt down steel chairs and imperial hosts use wooden chairs. Each series draws 24 newly generated members of the host faction, or 48 at a capital. They watch from the same seats across rounds and leave when the series ends. The seats are on flat ground and the game simulates watching as a job facing the center across the solid wall.
+
 Tribal rings use `t` for torches and `o` for sand. Pirate yards use `b` for steel barricades and `s` for cloth sandbags. Imperial courts use `C` for columns, `+` for contrasting stone and `g` for gold tile. Only walls block movement completely.
+
+The capitals share a few architectural symbols. `d` marks decking, `p` a gallery column, `r` an outer wall and `h` a torch on a decorative base. The remaining lowercase symbols place terrain. Each XML legend lists the exact materials.
 
 ## Tribal
 
-### Dust Ring (29 x 25)
+### Dust Ring (33 x 29, 140 seats)
 
 A patch of sand marks the middle of a torchlit oval. The packed dirt has no cover, and the curved log wall leaves little room to back away at either end.
 
-### Split Oak (35 x 27)
+### Split Oak (39 x 31, 156 seats)
 
 Two broad dirt bowls meet at a five-cell sandy neck. The tips of the log walls shelter fighters waiting on either side. A team can hold the neck or draw its opponents into a bowl where there is room to surround them.
 
-### Sun Lodge (capital, 51 x 47)
+### Sun Lodge (capital, 65 x 61, 320 seats)
 
-A sand sun stretches across an octagonal enclosure. Four solitary log posts interrupt the diagonals. The center stays open, with enough ground beyond the posts for a wide flank.
+Sixteen rays of straw and sandstone spread from a dark slate ring. Torchlit corner pavilions and timber galleries frame the octagon. Four solitary log posts interrupt the diagonals. The center stays open, with enough ground beyond the posts for a wide flank.
 
 ## Pirate
 
-### Breaker Yard (31 x 25)
+### Breaker Yard (35 x 29, 144 seats)
 
 Steel barricades and two banks of sandbags frame a straight run across the gravel. The middle offers the quickest approach and little protection. Moving north or south puts cover within reach.
 
-### Dogleg (37 x 29)
+### Dogleg (39 x 33, 168 seats)
 
 Two staggered steel walls cut across the yard. Sandbags protect the turns on the winding central route. The long lanes along the north and south walls let a team bypass both turns.
 
-### The Foundry (capital, 53 x 45)
+### The Foundry (capital, 67 x 59, 336 seats)
 
-Four L-shaped steel walls divide the yard into bays. Sandbags guard the central crossing, while short barricades break up the outer lanes. Teams that split between the bays lose sight of one another around the steel corners.
+A limestone skull fills the center, with slate eye sockets and striped sandstone borders. Four L-shaped steel walls divide the yard into bays. Sandbags guard the central crossing, while short barricades break up the outer lanes. Teams that split between the bays lose sight of one another around the steel corners.
 
 ## Empire
 
-### Ivory Walk (31 x 27)
+### Ivory Walk (35 x 31, 144 seats)
 
 Twin rows of marble columns flank a straight aisle edged in granite. The columns give light cover to fighters moving along the sides. The entire central aisle stays exposed.
 
-### The Seal (35 x 33)
+### The Seal (39 x 37, 156 seats)
 
 A block of marble walls marks the center of the granite diamond. It breaks the opening sightline and sends fighters around opposite corners, past scattered pairs of columns.
 
-### Crown of Noon (capital, 55 x 51)
+### Crown of Noon (capital, 69 x 65, 336 seats)
 
-Two gold diamonds mark the marble floor between matching ranks of columns. The long central avenue gives a clear view from one end to the other. The colonnades offer partial cover for teams circling the gold center.
+A gold-edged eight-point star sits within silver and slate rings. Four pavilions anchor the corners beyond the marble colonnades. The long central avenue gives a clear view from one end to the other. The colonnades offer partial cover for teams circling the gold center.
