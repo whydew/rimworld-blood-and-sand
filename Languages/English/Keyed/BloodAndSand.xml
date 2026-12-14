@@ -86,4 +86,8 @@
   <BS_AllyBonds>Allies of the sand:</BS_AllyBonds>
   <BS_AllyConverted>{0} fought beside {1} so long that {0} now follows {2}.</BS_AllyConverted>
   <BS_AllyJoined>{0} asks to ride with {1} and joins your caravan.</BS_AllyJoined>
+  <!-- Biotech gladiator breeding -->
+  <BS_BiotechRequired>Biotech is required for arena-blooded genetics.</BS_BiotechRequired>
+  <BS_SelectHumanlike>Select a humanlike pawn first.</BS_SelectHumanlike>
+  <BS_GivenArenaBlood>Gave arena-blooded gene to {0}.</BS_GivenArenaBlood>
 </LanguageData>
