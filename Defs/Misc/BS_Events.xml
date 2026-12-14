@@ -47,4 +47,20 @@ Slavers of {FACTION_name} lured {PAWN_objective} away from the colony and dragge
     <letterDef>BS_EmpireDemandLetter</letterDef>
   </IncidentDef>
 
+  <IncidentDef MayRequire="Ludeon.RimWorld.Anomaly">
+    <defName>BS_CultistTeleport</defName>
+    <label>cultist teleport</label>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>BloodAndSand.IncidentWorker_CultistTeleport</workerClass>
+    <baseChance>0.3</baseChance>
+    <minRefireDays>40</minRefireDays>
+    <earliestDay>30</earliestDay>
+    <minPopulation>3</minPopulation>
+    <minAnomalyThreatLevel>1</minAnomalyThreatLevel>
+    <letterDef>ThreatSmall</letterDef>
+  </IncidentDef>
+
 </Defs>

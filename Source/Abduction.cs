@@ -43,19 +43,26 @@ namespace BloodAndSand
             return (alone ? 10000f : 0f) + p.Position.DistanceToSquared(map.Center);
         }
 
-        protected override bool CanFireNowSub(IncidentParms parms)
-        {
-            if (parms.target is not Map map || !map.IsPlayerHome) return false;
-            return AdultColonistCandidates(map).Any() && EligibleFactions(map.Tile).Any();
-        }
+        public static bool CanFireOnHome(IncidentParms parms) =>
+            parms.target is Map map && map.IsPlayerHome
+            && AdultColonistCandidates(map).Any()
+            && EligibleFactions(map.Tile).Any();
 
-        protected override bool TryExecuteWorker(IncidentParms parms)
+        public static bool TrySelectTarget(IncidentParms parms, out Map map, out Pawn victim, out Faction faction, out Settlement captor)
         {
-            if (parms.target is not Map map || !map.IsPlayerHome) return false;
-            Pawn victim = PickVictim(map);
+            victim = null;
+            faction = null;
+            captor = null;
+            if (parms.target is not Map targetMap || !targetMap.IsPlayerHome)
+            {
+                map = null;
+                return false;
+            }
+            map = targetMap;
+            victim = PickVictim(map);
             if (victim == null) return false;
 
-            Faction faction = parms.faction != null
+            faction = parms.faction != null
                 && !parms.faction.IsPlayer
                 && parms.faction.def.humanlikeFaction
                 && parms.faction.HostileTo(Faction.OfPlayer)
@@ -64,8 +71,15 @@ namespace BloodAndSand
                 : EligibleFactions(map.Tile).RandomElementWithFallback();
             if (faction == null) return false;
 
-            Settlement captor = Captivity.ArenaOf(faction, map.Tile);
-            if (captor == null) return false;
+            captor = Captivity.ArenaOf(faction, map.Tile);
+            return captor != null;
+        }
+
+        protected override bool CanFireNowSub(IncidentParms parms) => CanFireOnHome(parms);
+
+        protected override bool TryExecuteWorker(IncidentParms parms)
+        {
+            if (!TrySelectTarget(parms, out _, out Pawn victim, out Faction faction, out Settlement captor)) return false;
 
             if (victim.Spawned) victim.DeSpawnOrDeselect();
             Captivity.Get.Take(victim, captor, sendLetter: false);

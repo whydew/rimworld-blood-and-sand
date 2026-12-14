@@ -115,4 +115,6 @@
   <BS_BiotechRequired>Biotech is required for arena-blooded genetics.</BS_BiotechRequired>
   <BS_SelectHumanlike>Select a humanlike pawn first.</BS_SelectHumanlike>
   <BS_GivenArenaBlood>Gave arena-blooded gene to {0}.</BS_GivenArenaBlood>
+  <BS_CultistTeleportLabel>Cultist teleport: {0}</BS_CultistTeleportLabel>
+  <BS_CultistTeleportText>With a crack of dark psychic energy, {PAWN_labelShort} vanished in a skip-flash.\n\nCultists working with {FACTION_name} tore {PAWN_objective} across the rim straight into the arena at {SETTLEMENT_label}.\n\n{PAWN_labelShort} is still one of yours. Win enough bouts there and the host may set {PAWN_objective} free.</BS_CultistTeleportText>
 </LanguageData>
