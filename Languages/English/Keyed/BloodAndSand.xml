@@ -82,4 +82,17 @@
   <BS_InspectRenown>Arena renown: {0}</BS_InspectRenown>
   <BS_RenownLevel1>Known</BS_RenownLevel1>
   <BS_RenownLevel2>Feared</BS_RenownLevel2>
+
+  <BS_EmpireDemandLabel>Empire demand</BS_EmpireDemandLabel>
+  <BS_EmpireDemandTitle>Empire demand: {0}</BS_EmpireDemandTitle>
+  <BS_EmpireDemandText>{FACTION_name} demands a new fighter for its arena at {SETTLEMENT_label}.\n\nYou may bribe them with {BRIBE} silver, hand over a prisoner to fight as a gladiator, or refuse—in which case their agents will soon come and take a colonist by force.</BS_EmpireDemandText>
+  <BS_EmpireBribeOption>Pay {0} silver</BS_EmpireBribeOption>
+  <BS_EmpireNeedSilver>Need {0} silver</BS_EmpireNeedSilver>
+  <BS_EmpirePrisonerOption>Hand over a prisoner</BS_EmpirePrisonerOption>
+  <BS_EmpireNoPrisoners>No prisoners available</BS_EmpireNoPrisoners>
+  <BS_EmpireRefuseOption>Refuse</BS_EmpireRefuseOption>
+  <BS_EmpireBribePaid>Paid {0} silver to satisfy {1}'s demand.</BS_EmpireBribePaid>
+  <BS_EmpirePrisonerHandedOver>Handed {0} over to {1}'s arena as a gladiator.</BS_EmpirePrisonerHandedOver>
+  <BS_EmpireSeizedLabel>Taken by the Empire: {0}</BS_EmpireSeizedLabel>
+  <BS_EmpireSeizedText>Because you did not meet {0}'s demand, Imperial agents seized {1} and carried them off to fight in the arena at {2}.</BS_EmpireSeizedText>
 </LanguageData>
