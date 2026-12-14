@@ -1,0 +1,188 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+
+namespace BloodAndSand
+{
+    public class WorldObjectCompProperties_Arena : WorldObjectCompProperties
+    {
+        public WorldObjectCompProperties_Arena() => compClass = typeof(WorldObjectComp_Arena);
+    }
+
+    /// <summary>
+    /// The arena of one settlement: whether it has one, its layout, its resident gladiators and
+    /// its current bout offers. Presence, style and layout are derived from the settlement, not stored.
+    /// </summary>
+    public class WorldObjectComp_Arena : WorldObjectComp
+    {
+        public const int RosterSize = 8;
+        public const float ArenaChance = 0.5f;
+        public const int OfferRefreshTicks = GenDate.TicksPerDay * 5;
+
+        public List<Pawn> roster = new List<Pawn>();
+        public List<BoutOffer> offers = new List<BoutOffer>();
+        public int offersTick = -1;
+
+        public Settlement Settlement => (Settlement)parent;
+        public Faction Host => parent.Faction;
+
+        public ArenaStyle? Style => StyleFor(Host);
+
+        public bool IsCapital =>
+            Host != null && Find.WorldObjects.Settlements.Where(s => s.Faction == Host).OrderBy(s => s.ID).First() == Settlement;
+
+        public bool HasArena =>
+            Style != null && (IsCapital || Rand.ChanceSeeded(ArenaChance, Gen.HashCombineInt(parent.ID, 0x5A17)));
+
+        public ArenaLayoutDef Layout
+        {
+            get
+            {
+                if (Style == null) return null;
+                ArenaStyle style = Style.Value;
+                bool capital = IsCapital;
+                List<ArenaLayoutDef> fits = DefDatabase<ArenaLayoutDef>.AllDefsListForReading
+                    .Where(l => l.style == style && l.capital == capital).ToList();
+                if (fits.Count == 0) fits = DefDatabase<ArenaLayoutDef>.AllDefsListForReading.Where(l => l.style == style).ToList();
+                if (fits.Count == 0) return null;
+                Rand.PushState(Gen.HashCombineInt(parent.ID, 0x1A70));
+                try { return fits.RandomElementByWeight(l => l.commonality); }
+                finally { Rand.PopState(); }
+            }
+        }
+
+        /// <summary>The chance a loser dies at this arena when the host is asked.</summary>
+        public float DeathChance => Style switch
+        {
+            ArenaStyle.Pirate => 0.5f,
+            ArenaStyle.Tribal => 0.25f,
+            _ => 0.1f,
+        };
+
+        public static ArenaStyle? StyleFor(Faction f)
+        {
+            if (f == null || f.IsPlayer || f.Hidden || !f.def.humanlikeFaction) return null;
+            if (f.def.categoryTag == "Empire") return ArenaStyle.Empire;
+            if (f.def.categoryTag == "Tribal") return ArenaStyle.Tribal;
+            if (f.def.permanentEnemy) return ArenaStyle.Pirate;
+            return null;
+        }
+
+        public static WorldObjectComp_Arena Of(Settlement s) => s?.GetComponent<WorldObjectComp_Arena>();
+
+        public static IEnumerable<WorldObjectComp_Arena> All =>
+            Find.WorldObjects.Settlements.Select(Of).Where(c => c != null && c.HasArena);
+
+        public List<BoutOffer> CurrentOffers()
+        {
+            if (offersTick < 0 || Find.TickManager.TicksGame - offersTick > OfferRefreshTicks || offers.Count == 0)
+                RefreshOffers();
+            return offers;
+        }
+
+        public void RefreshOffers()
+        {
+            foreach (BoutOffer o in offers) o.DestroyRewards();
+            offers = BoutOffer.GenerateFor(this);
+            offersTick = Find.TickManager.TicksGame;
+        }
+
+        /// <summary>Drops dead or lost gladiators and recruits new ones up to <see cref="RosterSize"/>.</summary>
+        public List<Pawn> Roster()
+        {
+            roster.RemoveAll(p => p == null || p.Dead || p.Discarded || p.Faction != GameComponent_BloodAndSand.Gladiators);
+            while (roster.Count < RosterSize)
+            {
+                Pawn p = Gladiators.Generate(this);
+                if (p == null) break;
+                roster.Add(p);
+            }
+            return roster;
+        }
+
+        public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
+        {
+            if (!HasArena || MapComponent_ArenaBout.Running(this) != null) yield break;
+            yield return new Command_Action
+            {
+                defaultLabel = "BS_ArenaGizmo".Translate(),
+                defaultDesc = "BS_ArenaGizmoDesc".Translate(Settlement.Label),
+                icon = ContentFinder<Texture2D>.Get("UI/Commands/AttackSettlement"),
+                action = () => Find.WindowStack.Add(new Dialog_Arena(this, caravan)),
+            };
+        }
+
+        public override string CompInspectStringExtra()
+        {
+            if (!HasArena) return null;
+            return "BS_InspectArena".Translate(Layout?.label ?? "?", IsCapital ? "BS_Capital".Translate() : TaggedString.Empty);
+        }
+
+        public override void PostExposeData()
+        {
+            if (Scribe.mode == LoadSaveMode.Saving) roster.RemoveAll(p => p == null || p.Discarded);
+            Scribe_Collections.Look(ref roster, "bsRoster", LookMode.Reference);
+            Scribe_Collections.Look(ref offers, "bsOffers", LookMode.Deep);
+            Scribe_Values.Look(ref offersTick, "bsOffersTick", -1);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                roster ??= new List<Pawn>();
+                roster.RemoveAll(p => p == null);
+                offers ??= new List<BoutOffer>();
+            }
+        }
+    }
+
+    /// <summary>Making resident gladiators and the host's AI teammates.</summary>
+    public static class Gladiators
+    {
+        public static List<PawnKindDef> FighterKinds(Faction f) =>
+            f.def.pawnGroupMakers?
+                .Where(m => m.kindDef == PawnGroupKindDefOf.Combat)
+                .SelectMany(m => m.options)
+                .Select(o => o.kind)
+                .Where(k => k.RaceProps.Humanlike)
+                .Distinct()
+                .ToList() ?? new List<PawnKindDef>();
+
+        public static Pawn GenerateFighter(Faction host)
+        {
+            List<PawnKindDef> kinds = FighterKinds(host);
+            if (kinds.Count == 0) return null;
+            PawnKindDef kind = kinds.RandomElementByWeight(k => 1f / Mathf.Max(30f, k.combatPower));
+            return PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, host, PawnGenerationContext.NonPlayer,
+                forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+        }
+
+        /// <summary>A new resident gladiator: a fighter of the host, owned by the arena.</summary>
+        public static Pawn Generate(WorldObjectComp_Arena arena)
+        {
+            Pawn p = GenerateFighter(arena.Host);
+            if (p == null) return null;
+            p.SetFaction(GameComponent_BloodAndSand.Gladiators);
+            Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever);
+            Rankings.Get.Record(p).Note(arena, initialRating: 800f + p.kindDef.combatPower * 2.5f);
+            return p;
+        }
+
+        /// <summary>Full heal used between rounds and when a gladiator goes back to the roster.</summary>
+        public static void HealFully(Pawn p)
+        {
+            if (p == null || p.Dead) return;
+            HealthUtility.HealNonPermanentInjuriesAndRestoreLegs(p);
+            Hediff blood = p.health.hediffSet.GetFirstHediffOfDef(HediffDefOf.BloodLoss);
+            if (blood != null) p.health.RemoveHediff(blood);
+        }
+
+        /// <summary>The host's doctors: tend every tendable condition at once.</summary>
+        public static void TendAll(Pawn p)
+        {
+            if (p == null || p.Dead) return;
+            foreach (Hediff h in p.health.hediffSet.hediffs.Where(h => h.TendableNow()).ToList())
+                h.Tended(0.85f, 1f);
+        }
+    }
+}

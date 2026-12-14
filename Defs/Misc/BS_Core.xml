@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Arena fighters. Hidden and hostile to everyone, so any side can fight them. -->
+  <FactionDef ParentName="AncientsBase">
+    <defName>BS_Gladiators</defName>
+    <label>arena gladiators</label>
+    <description>Fighters owned by the arenas of the rim.</description>
+    <fixedName>Arena gladiators</fixedName>
+    <pawnSingular>gladiator</pawnSingular>
+    <pawnsPlural>gladiators</pawnsPlural>
+    <permanentEnemy>true</permanentEnemy>
+  </FactionDef>
+
+  <BiomeDef>
+    <defName>BS_ArenaBiome</defName>
+    <label>arena</label>
+    <description>The floor of a fighting arena.</description>
+    <generatesNaturally>false</generatesNaturally>
+    <canBuildBase>false</canBuildBase>
+    <canExitMap>false</canExitMap>
+    <animalDensity>0</animalDensity>
+    <plantDensity>0</plantDensity>
+    <wildPlantRegrowDays>9999</wildPlantRegrowDays>
+    <texture>World/Biomes/AridShrubland</texture>
+    <baseWeatherCommonalities>
+      <Clear>1</Clear>
+    </baseWeatherCommonalities>
+  </BiomeDef>
+
+  <MapGeneratorDef>
+    <defName>BS_ArenaMap</defName>
+    <label>arena</label>
+    <ignoreAreaRevealedLetter>true</ignoreAreaRevealedLetter>
+    <disableCallAid>true</disableCallAid>
+    <customMapComponents>
+      <li>BloodAndSand.MapComponent_ArenaBout</li>
+    </customMapComponents>
+    <pocketMapProperties>
+      <biome>BS_ArenaBiome</biome>
+      <temperature>21</temperature>
+    </pocketMapProperties>
+    <genSteps>
+      <li>BS_ArenaLayout</li>
+    </genSteps>
+  </MapGeneratorDef>
+
+  <GenStepDef>
+    <defName>BS_ArenaLayout</defName>
+    <order>10</order>
+    <genStep Class="BloodAndSand.GenStep_ArenaLayout" />
+  </GenStepDef>
+
+  <!-- Every fighter in a bout follows this duty: attack any hostile on the map. -->
+  <DutyDef>
+    <defName>BS_ArenaFight</defName>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>120</targetAcquireRadius>
+          <targetKeepRadius>120</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>4</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+
+  <HistoryEventDef>
+    <defName>BS_ArenaVictory</defName>
+    <label>arena victory</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>BS_DefiedHost</defName>
+    <label>defied the arena host</label>
+  </HistoryEventDef>
+
+</Defs>

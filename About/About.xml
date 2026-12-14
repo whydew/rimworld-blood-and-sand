@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Blood &amp; Sand: Arenas of the Rim</name>
+  <author>Matt</author>
+  <packageId>matt.bloodandsand</packageId>
+  <modVersion>0.1.0</modVersion>
+  <url>https://github.com/whydew/rimworld-blood-and-sand</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Faction settlements host arenas. Send a caravan, pick your fighters and enter bouts and tournaments for loot, goodwill and a place on the rankings.
+
+- Tribal, pirate and empire arenas, with bigger ones at faction capitals.
+- Duels, handicap fights, team bouts and beast fights over one or several rounds; wounds heal between rounds.
+- The host decides whether the loser lives. Defy them at your own risk.
+- Global, faction and settlement rankings.
+
+Core game only is required. Requires Harmony.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+</ModMetaData>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <BS_ArenaGizmo>Arena</BS_ArenaGizmo>
+  <BS_ArenaGizmoDesc>See the bouts {0}'s arena offers and send fighters in.</BS_ArenaGizmoDesc>
+  <BS_InspectArena>Arena: {0}{1}</BS_InspectArena>
+  <BS_Capital> (capital)</BS_Capital>
+
+  <BS_DialogTitle>{0} at {1}</BS_DialogTitle>
+  <BS_TabBouts>Bouts</BS_TabBouts>
+  <BS_TabRankings>Rankings</BS_TabRankings>
+  <BS_NoOffers>No bouts on offer right now.</BS_NoOffers>
+  <BS_ChooseFighters>Fighters ({0}/{1}):</BS_ChooseFighters>
+  <BS_CannotFight>can't fight</BS_CannotFight>
+  <BS_EnterArena>Enter the arena</BS_EnterArena>
+  <BS_DetailRounds>Rounds: {0}</BS_DetailRounds>
+  <BS_DetailSlots>Your fighters: up to {0}</BS_DetailSlots>
+  <BS_DetailOpponents>Opponents: {0}</BS_DetailOpponents>
+  <BS_DetailDeath>Chance the host wants a loser dead: {0}</BS_DetailDeath>
+  <BS_DetailRewards>Rewards:</BS_DetailRewards>
+  <BS_SilverPerRound>{0} silver per round won</BS_SilverPerRound>
+  <BS_GoodwillReward>+{0} goodwill for winning every round</BS_GoodwillReward>
+  <BS_RoundsSuffix>({0} rounds)</BS_RoundsSuffix>
+
+  <BS_Format_Duel>Duel</BS_Format_Duel>
+  <BS_Format_Handicap>Handicap</BS_Format_Handicap>
+  <BS_Format_Team>Team bout</BS_Format_Team>
+  <BS_Format_Beasts>Beast fight</BS_Format_Beasts>
+  <BS_FormatDesc_Duel>One of yours against one gladiator. The first to go down loses.</BS_FormatDesc_Duel>
+  <BS_FormatDesc_Handicap>Up to three of yours against one champion of the arena.</BS_FormatDesc_Handicap>
+  <BS_FormatDesc_Team>Three against three. The host's fighters fill any slot you leave open.</BS_FormatDesc_Team>
+  <BS_FormatDesc_Beasts>Your fighters against wild predators set loose on the sand.</BS_FormatDesc_Beasts>
+  <BS_Tier0>Novices</BS_Tier0>
+  <BS_Tier1>Veterans</BS_Tier1>
+  <BS_Tier2>Champions</BS_Tier2>
+
+  <BS_Scope_Settlement>This arena</BS_Scope_Settlement>
+  <BS_Scope_Faction>This faction</BS_Scope_Faction>
+  <BS_Scope_Global>The whole rim</BS_Scope_Global>
+  <BS_WinLoss>{0} W / {1} L</BS_WinLoss>
+
+  <BS_RoundStarts>Round {0} of {1} begins at {2}.</BS_RoundStarts>
+  <BS_RoundTimeout>The host calls the bout off: it has gone on too long.</BS_RoundTimeout>
+  <BS_Spared>{1} spares {0}. Its doctors tend the wounds.</BS_Spared>
+  <BS_ExecutedLabel>Executed: {0}</BS_ExecutedLabel>
+  <BS_ExecutedText>{0} lost the bout, and {1} wanted the loser dead. The winner obliged.</BS_ExecutedText>
+  <BS_HostPleased>{0} approves. Its best doctors tend the fighters.</BS_HostPleased>
+  <BS_HostDefied>{0} is displeased that you went against its wish.</BS_HostDefied>
+
+  <BS_FateTitle>The loser's fate</BS_FateTitle>
+  <BS_FateIntro>The crowd waits. {0} has made its wish known, but the choice is yours.</BS_FateIntro>
+  <BS_HostWantsDeath>{0} wants them dead</BS_HostWantsDeath>
+  <BS_HostWantsMercy>{0} wants them spared</BS_HostWantsMercy>
+  <BS_Fate_Execute>Execute</BS_Fate_Execute>
+  <BS_Fate_Release>Release</BS_Fate_Release>
+  <BS_Fate_Enslave>Enslave</BS_Fate_Enslave>
+  <BS_Fate_Imprison>Take prisoner</BS_Fate_Imprison>
+
+  <BS_SeriesWonLabel>Arena victory</BS_SeriesWonLabel>
+  <BS_SeriesLostLabel>Arena defeat</BS_SeriesLostLabel>
+  <BS_SeriesWon>Your fighters won at {0}: {1} of {2} rounds.</BS_SeriesWon>
+  <BS_SeriesLost>Your fighters were beaten at {0}, winning {1} of {2} rounds.</BS_SeriesLost>
+  <BS_Payout>Earned:</BS_Payout>
+</LanguageData>
