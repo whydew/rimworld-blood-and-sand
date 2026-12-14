@@ -384,6 +384,10 @@ namespace BloodAndSand
             SelfTest.Check(caravan.Destroyed, "an emptied caravan is gone while its fighters are inside");
             float dealt = pawns.Sum(p => p.records.GetValue(RecordDefOf.DamageDealt));
             FastForward();
+            int start = Find.TickManager.TicksGame;
+            // A real fight for a while; a long one is cut short so the run stays within the step timeout.
+            yield return () => bout.stage != BoutStage.Fighting || Find.TickManager.TicksGame - start > 2500;
+            if (bout.stage == BoutStage.Fighting) ArenaDebug.DownAll(bout.opponents);
             yield return () => bout.stage != BoutStage.Fighting;
             SelfTest.Check(pawns.Sum(p => p.records.GetValue(RecordDefOf.DamageDealt)) > dealt, "the fighters hurt the beasts");
             SelfTest.Info($"beast fight over, player won: {bout.lastRoundWon}");

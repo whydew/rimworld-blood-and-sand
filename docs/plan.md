@@ -31,23 +31,23 @@ These answer design open questions. All can be revisited.
 7. Rewards and return: items, silver and goodwill go to the caravan, and the pawns rejoin it.
 8. Rankings: Elo updates and a rankings tab in the arena dialog.
 
-### M2: forced fights
+### M2: forced fights — done
 
 1. Captivity core, forced bouts, freedom, game-over guard. *Done.*
 2. Raid kidnaps into a captor's arena. *Done.*
 3. Total defeat and looters. *Done.*
-4. Abduction event (events and merchants kidnap a pawn).
-5. Empire demand event (Royalty): bribe, hand over a prisoner, or lose a pawn by force.
+4. Abduction event (events kidnap a pawn). *Done; the merchant variant was skipped.*
+5. Empire demand event (Royalty): bribe, hand over a prisoner, or lose a pawn by force. *Done.*
 
-### M3: renown, teammates, event tournaments
+### M3: renown, teammates, event tournaments — done
 
 Renown mood effects in combat, goodwill and relationships from AI teammates (with conversion and joining offers), and announced capital tournaments with a winner's ceremony.
 
-### M4: DLC content
+### M4: DLC content — done
 
 Ideology precept, Biotech gladiator breeding, Anomaly cultist teleport.
 
-### M5: your own arena
+### M5: your own arena — done
 
 A buildable arena at your colony that hosts bouts.
 
