@@ -110,7 +110,7 @@ namespace BloodAndSand
             {
                 totalMarketValueRange = new FloatRange(value * 0.7f, value),
                 qualityGenerator = QualityGenerator.Reward,
-                makingFaction = arena.Host,
+                makingFaction = arena.Patrons ?? arena.Host,
                 countRange = new IntRange(1, 2),
             });
             return o;

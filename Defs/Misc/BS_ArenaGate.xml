@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>BS_ArenaGate</defName>
+    <label>arena gate</label>
+    <description>The gate to your own fighting arena. Travelling gladiators come here to challenge your colonists; the bouts are fought in a purpose-built ring beyond the gate, and the crowd pays for every round your fighters win. Pick the ring's style at the gate. One per colony.</description>
+    <thingClass>BloodAndSand.Building_ArenaGate</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Joy/HoopstoneRing</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <rotatable>false</rotatable>
+    <passability>PassThroughOnly</passability>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>5</Beauty>
+    </statBases>
+    <stuffCategories>
+      <li>Woody</li>
+      <li>Stony</li>
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>150</costStuffCount>
+    <costList>
+      <Silver>200</Silver>
+    </costList>
+    <placeWorkers>
+      <li>BloodAndSand.PlaceWorker_OneArenaGate</li>
+    </placeWorkers>
+    <designationCategory>Joy</designationCategory>
+    <minTechLevelToBuild>Neolithic</minTechLevelToBuild>
+  </ThingDef>
+
+</Defs>
