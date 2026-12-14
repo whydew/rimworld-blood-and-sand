@@ -91,6 +91,20 @@
     </stages>
   </ThoughtDef>
 
+  <ThoughtDef>
+    <defName>BS_FoughtSideBySide</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>60</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>1</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>fought side by side</label>
+        <baseOpinionOffset>12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
   <IncidentDef>
     <defName>BS_GrandTournament</defName>
     <label>grand tournament</label>

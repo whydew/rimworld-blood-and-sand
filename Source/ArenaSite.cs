@@ -23,6 +23,8 @@ namespace BloodAndSand
         public const int OfferRefreshTicks = GenDate.TicksPerDay * 5;
 
         public List<Pawn> roster = new List<Pawn>();
+        /// <summary>Host fighters who team up with your pawns; see <see cref="Allies"/>.</summary>
+        public List<Pawn> allies = new List<Pawn>();
         public List<BoutOffer> offers = new List<BoutOffer>();
         public int offersTick = -1;
 
@@ -155,11 +157,15 @@ namespace BloodAndSand
         {
             if (Scribe.mode == LoadSaveMode.Saving) roster.RemoveAll(p => p == null || p.Discarded);
             Scribe_Collections.Look(ref roster, "bsRoster", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.Saving) allies.RemoveAll(p => p == null || p.Discarded);
+            Scribe_Collections.Look(ref allies, "bsAllies", LookMode.Reference);
             Scribe_Collections.Look(ref offers, "bsOffers", LookMode.Deep);
             Scribe_Values.Look(ref offersTick, "bsOffersTick", -1);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 roster ??= new List<Pawn>();
+                allies ??= new List<Pawn>();
+                allies.RemoveAll(p => p == null);
                 roster.RemoveAll(p => p == null);
                 offers ??= new List<BoutOffer>();
             }
