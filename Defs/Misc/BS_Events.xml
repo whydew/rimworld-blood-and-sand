@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <IncidentDef>
+    <defName>BS_Abduction</defName>
+    <label>abduction</label>
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>BloodAndSand.IncidentWorker_Abduction</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <minPopulation>3</minPopulation>
+    <letterLabel>Abduction: {PAWN_labelShort}</letterLabel>
+    <letterText>{PAWN_labelShort} has vanished.
+
+Slavers of {FACTION_name} lured {PAWN_objective} away from the colony and dragged {PAWN_objective} to the arena at {SETTLEMENT_label}.
+
+{PAWN_labelShort} is still one of yours. Win enough bouts there and the host may set them free.</letterText>
+    <letterDef>NegativeEvent</letterDef>
+  </IncidentDef>
+
+  <LetterDef MayRequire="Ludeon.RimWorld.Royalty" ParentName="CustomChoiceLetterBase">
+    <defName>BS_EmpireDemandLetter</defName>
+    <letterClass>BloodAndSand.ChoiceLetter_EmpireDemand</letterClass>
+  </LetterDef>
+
+  <HistoryEventDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>BS_RefusedEmpireDemand</defName>
+    <label>refused Empire gladiator demand</label>
+  </HistoryEventDef>
+
+  <IncidentDef MayRequire="Ludeon.RimWorld.Royalty">
+    <defName>BS_EmpireDemand</defName>
+    <label>Empire demand</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>BloodAndSand.IncidentWorker_EmpireDemand</workerClass>
+    <baseChance>0.5</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <minPopulation>3</minPopulation>
+    <letterDef>BS_EmpireDemandLetter</letterDef>
+  </IncidentDef>
+
+</Defs>
