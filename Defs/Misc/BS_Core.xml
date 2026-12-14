@@ -78,4 +78,32 @@
     <label>defied the arena host</label>
   </HistoryEventDef>
 
+  <ThoughtDef>
+    <defName>BS_TournamentChampion</defName>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>grand tournament champion</label>
+        <description>I won a grand tournament. The whole rim chanted my name.</description>
+        <baseMoodEffect>30</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <IncidentDef>
+    <defName>BS_GrandTournament</defName>
+    <label>grand tournament</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>World</li>
+    </targetTags>
+    <workerClass>BloodAndSand.IncidentWorker_GrandTournament</workerClass>
+    <baseChance>1.5</baseChance>
+    <minRefireDays>20</minRefireDays>
+    <letterLabel>Grand tournament</letterLabel>
+    <letterText>{FACTION_name} announces a grand tournament at {SETTLEMENT_label}: {FORMAT}. Send a caravan within {DAYS} days.\n\nThe champions will be honored in a ceremony, and the host will offer each surviving fighter a gift.</letterText>
+    <letterDef>PositiveEvent</letterDef>
+  </IncidentDef>
+
 </Defs>

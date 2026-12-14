@@ -100,8 +100,9 @@ namespace BloodAndSand
             "ui" => Ui(),
             "captivity" => CaptivityScript(),
             "defeat" => TotalDefeat(),
+            "grand" => GrandTournament(),
             "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(Beasts())
-                .Concat(CaptivityScript()).Concat(TotalDefeat()),
+                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()),
             _ => Unknown(mode),
         };
 

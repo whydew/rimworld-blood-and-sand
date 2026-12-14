@@ -25,6 +25,7 @@ namespace BloodAndSand
         public static DutyDef BS_ArenaFight;
         public static HistoryEventDef BS_ArenaVictory;
         public static HistoryEventDef BS_DefiedHost;
+        public static ThoughtDef BS_TournamentChampion;
 
         static BS_DefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(BS_DefOf));
     }

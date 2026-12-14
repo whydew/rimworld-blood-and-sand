@@ -364,8 +364,11 @@ namespace BloodAndSand
                 host.Faction.TryAffectGoodwillWith(Faction.OfPlayer, offer.goodwill, reason: BS_DefOf.BS_ArenaVictory);
             }
             offer.DestroyRewards();
-            Caravan home = ReturnHome(payout);
+            var joiners = new List<Pawn>();
+            string gifts = won && offer.grand ? Ceremony.Hold(host, fighters, joiners, payout) : null;
+            Caravan home = ReturnHome(payout, joiners);
             string summary = (won ? "BS_SeriesWon" : "BS_SeriesLost").Translate(host.Label, roundsWon, offer.rounds);
+            if (!gifts.NullOrEmpty()) summary += "\n\n" + "BS_Ceremony".Translate(host.Label) + "\n" + gifts;
             List<Thing> earned = payout.Where(t => !(t is Corpse)).ToList();
             if (earned.Count > 0) summary += "\n\n" + "BS_Payout".Translate() + "\n" + earned.Select(t => t.LabelCap.ToString()).ToLineList("- ");
             Find.LetterStack.ReceiveLetter(won ? "BS_SeriesWonLabel".Translate() : "BS_SeriesLostLabel".Translate(), summary,
@@ -393,9 +396,9 @@ namespace BloodAndSand
         }
 
         /// <summary>Living fighters, captives and the fallen go back to the caravan, or form a new one at the settlement.</summary>
-        private Caravan ReturnHome(List<Thing> payout)
+        private Caravan ReturnHome(List<Thing> payout, List<Pawn> joiners)
         {
-            var pawns = new List<Pawn>();
+            var pawns = new List<Pawn>(joiners);
             var things = new List<Thing>(payout);
             foreach (Pawn p in fighters.Concat(captives))
             {

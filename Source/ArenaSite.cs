@@ -104,13 +104,15 @@ namespace BloodAndSand
 
         public override void CompTickInterval(int delta)
         {
+            if (offers.Any(o => o.Expired)) RefreshOffers();
             if (OffersStale && HasArena && MapComponent_ArenaBout.Running(this) == null) RefreshOffers();
         }
 
         public void RefreshOffers()
         {
-            foreach (BoutOffer o in offers) o.DestroyRewards();
-            offers = BoutOffer.GenerateFor(this);
+            List<BoutOffer> keep = offers.Where(o => o.grand && !o.Expired).ToList();
+            foreach (BoutOffer o in offers.Except(keep)) o.DestroyRewards();
+            offers = keep.Concat(BoutOffer.GenerateFor(this)).ToList();
             offersTick = Find.TickManager.TicksGame;
         }
 

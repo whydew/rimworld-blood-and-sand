@@ -73,4 +73,10 @@
   <BS_TotalDefeatText>Every one of your colonists has fallen. {0} carries them off to the arena at {1}, where their wounds will be healed and they will fight for their lives: {2}.\n\nYour home stands empty. Looters may come while you're away. Win enough bouts, and the host may set your people free.</BS_TotalDefeatText>
   <BS_LootersLabel>Looters</BS_LootersLabel>
   <BS_LootersText>With nobody home, looters picked through {0} and carried off:\n\n{1}</BS_LootersText>
+
+  <BS_GrandPrefix>Grand tournament: </BS_GrandPrefix>
+  <BS_Ceremony>{0} holds a ceremony for the champions:</BS_Ceremony>
+  <BS_GiftSpouse>{0} is offered {1} in marriage, and accepts.</BS_GiftSpouse>
+  <BS_GiftSlave>{0} is given {1} as a slave.</BS_GiftSlave>
+  <BS_GiftArtwork>{0} receives a masterpiece sculpture commemorating the win.</BS_GiftArtwork>
 </LanguageData>

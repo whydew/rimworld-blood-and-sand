@@ -32,11 +32,16 @@ namespace BloodAndSand
         public int goodwill;
         /// <summary>A forced fight of captives: no rewards, survivors go back to their cells.</summary>
         public bool forced;
+        /// <summary>An announced grand tournament: it ends in a ceremony and stays open until <see cref="expiresTick"/>.</summary>
+        public bool grand;
+        public int expiresTick = -1;
         public List<Thing> rewards = new List<Thing>();
 
         public const int MaxTier = 2;
 
-        public string Label => ("BS_Format_" + format).Translate().ToString() + (rounds > 1 ? " " + "BS_RoundsSuffix".Translate(rounds).ToString() : "");
+        public bool Expired => expiresTick >= 0 && Find.TickManager.TicksGame > expiresTick;
+
+        public string Label => (grand ? "BS_GrandPrefix".Translate().ToString() : "") + ("BS_Format_" + format).Translate().ToString() + (rounds > 1 ? " " + "BS_RoundsSuffix".Translate(rounds).ToString() : "");
 
         public string TierLabel => ("BS_Tier" + tier).Translate();
 
@@ -69,6 +74,8 @@ namespace BloodAndSand
             Scribe_Values.Look(ref silverPerRound, "silverPerRound");
             Scribe_Values.Look(ref goodwill, "goodwill");
             Scribe_Values.Look(ref forced, "forced");
+            Scribe_Values.Look(ref grand, "grand");
+            Scribe_Values.Look(ref expiresTick, "expiresTick", -1);
             Scribe_Collections.Look(ref rewards, "rewards", LookMode.Deep);
             if (Scribe.mode == LoadSaveMode.PostLoadInit) rewards ??= new List<Thing>();
         }
