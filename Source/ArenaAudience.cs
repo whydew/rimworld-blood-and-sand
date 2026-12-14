@@ -25,7 +25,8 @@ namespace BloodAndSand
 
         public static void SeatGuests(MapComponent_ArenaBout bout, Map map, List<Pawn> guests)
         {
-            Faction host = bout.host.Faction;
+            Faction host = bout.Arena.Patrons;
+            if (host == null) return;
             PawnKindDef kind = host.def.basicMemberKind ?? Gladiators.FighterKinds(host)
                 .OrderBy(k => k.combatPower).FirstOrDefault();
             if (kind == null) return;

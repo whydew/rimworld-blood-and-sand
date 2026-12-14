@@ -33,8 +33,23 @@ namespace BloodAndSand
 
         public ArenaStyle? Style => StyleFor(Host);
 
-        /// <summary>A hostile host still lets you fight, but its fighters won't stand beside yours.</summary>
-        public bool HostFriendly => Host != null && !Host.HostileTo(Faction.OfPlayer);
+        /// <summary>A hostile host still lets you fight, but its fighters won't stand beside yours. Your own arena lends no one.</summary>
+        public bool HostFriendly => Host != null && !Host.IsPlayer && !Host.HostileTo(Faction.OfPlayer);
+
+        /// <summary>Your own arena: a home settlement with an arena gate built on its map (M5).</summary>
+        public bool IsPlayerArena => Host != null && Host.IsPlayer;
+
+        public Building_ArenaGate Gate => IsPlayerArena ? Building_ArenaGate.On(Settlement.Map) : null;
+
+        /// <summary>
+        /// Where fighters and the crowd come from. At a faction arena it's the host itself; at your own
+        /// arena, travelling fighters and spectators from the first friendly humanlike faction (null if none).
+        /// </summary>
+        public Faction Patrons => IsPlayerArena
+            ? Find.FactionManager.AllFactionsListForReading
+                .Where(f => !f.IsPlayer && !f.Hidden && !f.defeated && f.def.humanlikeFaction && !f.HostileTo(Faction.OfPlayer) && Gladiators.FighterKinds(f).Count > 0)
+                .OrderBy(f => f.loadID).FirstOrDefault()
+            : Host;
 
         // Capital status scans every settlement, so it is cached for a while; settlements change rarely.
         private bool capitalCache;
@@ -48,20 +63,22 @@ namespace BloodAndSand
                 int now = Find.TickManager.TicksGame;
                 if (capitalCacheTick < 0 || now - capitalCacheTick > CapitalCacheTicks || now < capitalCacheTick)
                 {
-                    capitalCache = Host != null && Find.WorldObjects.Settlements.Where(s => s.Faction == Host).OrderBy(s => s.ID).First() == Settlement;
+                    capitalCache = Host != null && !Host.IsPlayer && Find.WorldObjects.Settlements.Where(s => s.Faction == Host).OrderBy(s => s.ID).First() == Settlement;
                     capitalCacheTick = now;
                 }
                 return capitalCache;
             }
         }
 
-        public bool HasArena =>
-            Style != null && (Rand.ChanceSeeded(ArenaChance, Seed(0x5A17)) || IsCapital);
+        public bool HasArena => IsPlayerArena
+            ? Gate != null
+            : Style != null && (Rand.ChanceSeeded(ArenaChance, Seed(0x5A17)) || IsCapital);
 
         public ArenaLayoutDef Layout
         {
             get
             {
+                if (IsPlayerArena) return Gate?.Layout;
                 if (Style == null) return null;
                 ArenaStyle style = Style.Value;
                 bool capital = IsCapital;
@@ -133,7 +150,7 @@ namespace BloodAndSand
 
         public override IEnumerable<Gizmo> GetCaravanGizmos(Caravan caravan)
         {
-            if (!HasArena || MapComponent_ArenaBout.Running(this) != null) yield break;
+            if (IsPlayerArena || !HasArena || MapComponent_ArenaBout.Running(this) != null) yield break;
             yield return new Command_Action
             {
                 defaultLabel = "BS_ArenaGizmo".Translate(),
@@ -176,7 +193,7 @@ namespace BloodAndSand
     public static class Gladiators
     {
         public static List<PawnKindDef> FighterKinds(Faction f) =>
-            f.def.pawnGroupMakers?
+            f?.def.pawnGroupMakers?
                 .Where(m => m.kindDef == PawnGroupKindDefOf.Combat)
                 .SelectMany(m => m.options)
                 .Select(o => o.kind)
@@ -196,7 +213,10 @@ namespace BloodAndSand
         /// <summary>A new resident gladiator: a fighter of the host, owned by the arena.</summary>
         public static Pawn Generate(WorldObjectComp_Arena arena)
         {
-            Pawn p = GenerateFighter(arena.Host);
+            Faction source = arena.Patrons ?? Find.FactionManager.AllFactionsListForReading
+                .FirstOrDefault(f => !f.IsPlayer && f.def.humanlikeFaction && FighterKinds(f).Count > 0);
+            if (source == null) return null;
+            Pawn p = GenerateFighter(source);
             if (p == null) return null;
             p.SetFaction(GameComponent_BloodAndSand.Gladiators);
             Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever);

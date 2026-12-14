@@ -10,6 +10,7 @@ namespace BloodAndSand
         Tribal,
         Pirate,
         Empire,
+        Colony,
     }
 
     /// <summary>One legend entry: what a character in <see cref="ArenaLayoutDef.rows"/> places.</summary>

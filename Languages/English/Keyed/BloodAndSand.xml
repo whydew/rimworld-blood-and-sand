@@ -99,4 +99,16 @@
   <BS_EmpirePrisonerHandedOver>Handed {0} over to {1}'s arena as a gladiator.</BS_EmpirePrisonerHandedOver>
   <BS_EmpireSeizedLabel>Taken by the Empire: {0}</BS_EmpireSeizedLabel>
   <BS_EmpireSeizedText>Because you did not meet {0}'s demand, Imperial agents seized {1} and carried them off to fight in the arena at {2}.</BS_EmpireSeizedText>
+
+  <!-- Your own arena -->
+  <BS_GateHost>Host a bout</BS_GateHost>
+  <BS_GateHostDesc>See which travelling gladiators are ready to fight, and send your colonists through the gate.</BS_GateHostDesc>
+  <BS_GateNotHome>The gate only works at a home colony.</BS_GateNotHome>
+  <BS_GateBusy>A bout is already under way.</BS_GateBusy>
+  <BS_GateNoPatrons>No friendly faction sends fighters or a crowd.</BS_GateNoPatrons>
+  <BS_GateNoPatronsShort>no one</BS_GateNoPatronsShort>
+  <BS_GateLayout>Ring: {0}</BS_GateLayout>
+  <BS_GateLayoutDesc>Choose the ring beyond the gate where bouts are fought.</BS_GateLayoutDesc>
+  <BS_GateInspect>Ring: {0}. Fighters and crowd from: {1}</BS_GateInspect>
+  <BS_GateOnlyOne>A colony can only have one arena gate.</BS_GateOnlyOne>
 </LanguageData>

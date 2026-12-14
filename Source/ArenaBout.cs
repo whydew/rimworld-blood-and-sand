@@ -243,9 +243,13 @@ namespace BloodAndSand
                 foreach (Pawn p in opponents.Where(p => p.Spawned && p.Downed && p.RaceProps.Humanlike))
                     pendingFates.Add(new PendingFate { pawn = p, hostWantsDeath = Rand.Chance(offer.deathChance) });
             }
-            else if (!timedOut)
+            else if (!timedOut && !Arena.IsPlayerArena)
             {
                 ApplyHostVerdictOnSideA();
+            }
+            else if (!timedOut)
+            {
+                foreach (Pawn p in SideA.Where(p => p.Spawned && p.Downed)) Gladiators.TendAll(p);
             }
             stage = BoutStage.AwaitingFate;
             if (pendingFates.Count == 0) AfterFates();
@@ -287,7 +291,11 @@ namespace BloodAndSand
                     loser.guest.SetGuestStatus(Faction.OfPlayer, ModsConfig.IdeologyActive ? GuestStatus.Slave : GuestStatus.Prisoner);
                     break;
             }
-            if (matches)
+            if (Arena.IsPlayerArena)
+            {
+                Gladiators.TendAll(loser);
+            }
+            else if (matches)
             {
                 Gladiators.TendAll(loser);
                 foreach (Pawn p in SideA) Gladiators.TendAll(p);
@@ -367,7 +375,7 @@ namespace BloodAndSand
             {
                 payout.AddRange(offer.rewards);
                 offer.rewards = new List<Thing>();
-                host.Faction.TryAffectGoodwillWith(Faction.OfPlayer, offer.goodwill, reason: BS_DefOf.BS_ArenaVictory);
+                if (!host.Faction.IsPlayer) host.Faction.TryAffectGoodwillWith(Faction.OfPlayer, offer.goodwill, reason: BS_DefOf.BS_ArenaVictory);
             }
             offer.DestroyRewards();
             var joiners = new List<Pawn>();
@@ -383,7 +391,7 @@ namespace BloodAndSand
             List<Thing> earned = payout.Where(t => !(t is Corpse)).ToList();
             if (earned.Count > 0) summary += "\n\n" + "BS_Payout".Translate() + "\n" + earned.Select(t => t.LabelCap.ToString()).ToLineList("- ");
             Find.LetterStack.ReceiveLetter(won ? "BS_SeriesWonLabel".Translate() : "BS_SeriesLostLabel".Translate(), summary,
-                won ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent, home);
+                won ? LetterDefOf.PositiveEvent : LetterDefOf.NeutralEvent, home != null ? new LookTargets(home) : new LookTargets(Arena.Gate));
             GameComponent_BloodAndSand.Get.QueueDestroy(map);
         }
 
@@ -409,6 +417,7 @@ namespace BloodAndSand
         /// <summary>Living fighters, captives and the fallen go back to the caravan, or form a new one at the settlement.</summary>
         private Caravan ReturnHome(List<Thing> payout, List<Pawn> joiners)
         {
+            if (Arena.IsPlayerArena && host.Map != null) { WalkHome(payout, joiners); return null; }
             var pawns = new List<Pawn>(joiners);
             var things = new List<Thing>(payout);
             foreach (Pawn p in fighters.Concat(captives))
@@ -448,6 +457,27 @@ namespace BloodAndSand
             foreach (Thing t in things) CaravanInventoryUtility.GiveThing(target, t);
             caravan = target;
             return target;
+        }
+
+        /// <summary>Your own arena: everyone and everything comes back out at the arena gate on the home map.</summary>
+        private void WalkHome(List<Thing> payout, List<Pawn> joiners)
+        {
+            Map home = host.Map;
+            IntVec3 gate = Arena.Gate?.InteractionCell ?? home.Center;
+            foreach (Pawn p in fighters.Concat(captives).Concat(joiners).Concat(held))
+            {
+                if (p.Dead)
+                {
+                    Corpse corpse = p.Corpse;
+                    if (corpse != null && corpse.Spawned) { corpse.DeSpawn(); GenPlace.TryPlaceThing(corpse, gate, home, ThingPlaceMode.Near); }
+                    continue;
+                }
+                if (p.Spawned) p.DeSpawn();
+                if (Find.WorldPawns.Contains(p)) Find.WorldPawns.RemovePawn(p);
+                GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(gate, home, 4), home);
+            }
+            held.Clear();
+            foreach (Thing t in payout) GenPlace.TryPlaceThing(t, gate, home, ThingPlaceMode.Near);
         }
 
         public override void MapComponentUpdate()

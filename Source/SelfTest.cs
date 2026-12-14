@@ -106,10 +106,11 @@ namespace BloodAndSand
             "renown" => RenownTest(),
             "allies" => AlliesScript(),
             "precept" => PreceptScript(),
+            "homearena" => PlayerArenaScript(),
             "abduction" => AbductionTest(),
             "empire" => EmpireTest(),
             "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(AlliesScript()).Concat(PreceptScript()).Concat(Beasts()).Concat(RenownTest())
-                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()),
+                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()).Concat(PlayerArenaScript()),
             _ => Unknown(mode),
         };
 
@@ -128,7 +129,7 @@ namespace BloodAndSand
         private static Map Home => Find.Maps.FirstOrDefault(m => m.IsPlayerHome);
 
         private static WorldObjectComp_Arena Arena(Func<WorldObjectComp_Arena, bool> where = null) =>
-            WorldObjectComp_Arena.All.Where(a => where == null || where(a))
+            WorldObjectComp_Arena.All.Where(a => !a.IsPlayerArena && (where == null || where(a)))
                 .OrderBy(a => Find.WorldGrid.ApproxDistanceInTiles(Home.Tile, a.parent.Tile)).FirstOrDefault();
 
         /// <summary>n colonists able to fight, making new ones if the starting colony is short.</summary>

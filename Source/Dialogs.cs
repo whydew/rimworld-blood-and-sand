@@ -7,7 +7,7 @@ using Verse;
 
 namespace BloodAndSand
 {
-    /// <summary>The arena window a caravan opens: pick a bout and your fighters, or browse the rankings.</summary>
+    /// <summary>The arena window a caravan (or your own arena gate) opens: pick a bout and your fighters, or browse the rankings.</summary>
     public class Dialog_Arena : Window
     {
         private readonly WorldObjectComp_Arena arena;
@@ -83,7 +83,10 @@ namespace BloodAndSand
             float y = detail.y + textHeight + 12f;
             Widgets.Label(new Rect(detail.x, y, detail.width, 24f), "BS_ChooseFighters".Translate(chosen.Count, offer.playerSlots));
             y += 26f;
-            foreach (Pawn p in caravan.PawnsListForReading.Where(p => p.IsColonist))
+            IEnumerable<Pawn> candidates = caravan != null
+                ? caravan.PawnsListForReading.Where(p => p.IsColonist)
+                : arena.Settlement.Map?.mapPawns.FreeColonistsSpawned ?? Enumerable.Empty<Pawn>();
+            foreach (Pawn p in candidates)
             {
                 bool can = ArenaActions.CanFight(p);
                 bool on = chosen.Contains(p);
@@ -103,7 +106,8 @@ namespace BloodAndSand
             if (Widgets.ButtonText(go, "BS_EnterArena".Translate()) && chosen.Count > 0)
             {
                 Close();
-                ArenaActions.StartBout(arena.Settlement, caravan, selected, chosen.ToList());
+                if (caravan != null) ArenaActions.StartBout(arena.Settlement, caravan, selected, chosen.ToList());
+                else ArenaActions.StartHomeBout(arena.Settlement.Map, selected, chosen.ToList());
             }
             GUI.color = Color.white;
         }
