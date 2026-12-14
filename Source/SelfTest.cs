@@ -112,6 +112,8 @@ namespace BloodAndSand
             "breeding" => BreedingScript(),
             "cultist" => CultistTest(),
             "workshop" => WorkshopUpload(),
+            "workshopshots" => WorkshopShots(),
+            "gallery" => Gallery(),
             "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(AlliesScript()).Concat(PreceptScript()).Concat(Beasts()).Concat(RenownTest())
                 .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()).Concat(BreedingScript()).Concat(CultistTest()).Concat(PlayerArenaScript()),
             _ => Unknown(mode),
