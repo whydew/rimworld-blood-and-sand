@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <GeneDef MayRequire="Ludeon.RimWorld.Biotech">
+    <defName>BS_ArenaBlood</defName>
+    <label>arena-blooded</label>
+    <labelShortAdj>arena-blooded</labelShortAdj>
+    <description>Carriers of this gene carry the hardened instincts and pain tolerance of proven arena gladiators. They strike truer in close combat, slip past blows more easily, and stay standing through punishment that would drop others. Passed down only by bloodline from veteran fighters.</description>
+    <iconPath>UI/Icons/Genes/Gene_StrongMeleeDamage</iconPath>
+    <displayCategory>Violence</displayCategory>
+    <displayOrderInCategory>150</displayOrderInCategory>
+    <biostatCpx>2</biostatCpx>
+    <biostatMet>-2</biostatMet>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0</selectionWeight>
+    <statOffsets>
+      <PainShockThreshold>0.08</PainShockThreshold>
+      <MeleeHitChance>2</MeleeHitChance>
+      <MeleeDodgeChance>5</MeleeDodgeChance>
+    </statOffsets>
+  </GeneDef>
+
+</Defs>

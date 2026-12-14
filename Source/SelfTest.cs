@@ -109,8 +109,9 @@ namespace BloodAndSand
             "homearena" => PlayerArenaScript(),
             "abduction" => AbductionTest(),
             "empire" => EmpireTest(),
+            "breeding" => BreedingScript(),
             "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(AlliesScript()).Concat(PreceptScript()).Concat(Beasts()).Concat(RenownTest())
-                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()).Concat(PlayerArenaScript()),
+                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()).Concat(BreedingScript()).Concat(PlayerArenaScript()),
             _ => Unknown(mode),
         };
 

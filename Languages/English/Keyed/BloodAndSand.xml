@@ -111,4 +111,8 @@
   <BS_GateLayoutDesc>Choose the ring beyond the gate where bouts are fought.</BS_GateLayoutDesc>
   <BS_GateInspect>Ring: {0}. Fighters and crowd from: {1}</BS_GateInspect>
   <BS_GateOnlyOne>A colony can only have one arena gate.</BS_GateOnlyOne>
+  <!-- Biotech gladiator breeding -->
+  <BS_BiotechRequired>Biotech is required for arena-blooded genetics.</BS_BiotechRequired>
+  <BS_SelectHumanlike>Select a humanlike pawn first.</BS_SelectHumanlike>
+  <BS_GivenArenaBlood>Gave arena-blooded gene to {0}.</BS_GivenArenaBlood>
 </LanguageData>

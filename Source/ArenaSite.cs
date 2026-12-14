@@ -221,6 +221,8 @@ namespace BloodAndSand
             p.SetFaction(GameComponent_BloodAndSand.Gladiators);
             Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever);
             Rankings.Get.Record(p).Note(arena, initialRating: 800f + p.kindDef.combatPower * 2.5f);
+            if (ModsConfig.BiotechActive && Rand.Chance(GladiatorBreeding.RosterGeneChance))
+                GladiatorBreeding.GiveArenaBlood(p);
             return p;
         }
 
