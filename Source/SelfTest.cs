@@ -105,9 +105,11 @@ namespace BloodAndSand
             "grand" => GrandTournament(),
             "renown" => RenownTest(),
             "allies" => AlliesScript(),
+            "allies" => AlliesScript(),
+            "precept" => PreceptScript(),
             "abduction" => AbductionTest(),
             "empire" => EmpireTest(),
-            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(AlliesScript()).Concat(Beasts()).Concat(RenownTest())
+            "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(AlliesScript()).Concat(PreceptScript()).Concat(Beasts()).Concat(RenownTest())
                 .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()),
             _ => Unknown(mode),
         };

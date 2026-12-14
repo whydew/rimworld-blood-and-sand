@@ -26,6 +26,7 @@ namespace BloodAndSand
         public static JobDef BS_WatchBout;
         public static HistoryEventDef BS_ArenaVictory;
         public static HistoryEventDef BS_DefiedHost;
+        public static HistoryEventDef BS_FoughtInArena;
         public static ThoughtDef BS_TournamentChampion;
         public static ThoughtDef BS_FoughtSideBySide;
 
