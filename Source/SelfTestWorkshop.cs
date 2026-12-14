@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using Verse;
+using Steamworks;
 using Verse.Steam;
 
 namespace BloodAndSand
@@ -25,7 +26,17 @@ namespace BloodAndSand
             yield return () => Workshop.CurStage == WorkshopInteractStage.None && !LongEventHandler.AnyEventNowOrWaiting;
             string idFile = Path.Combine(mod.RootDir.FullName, "About", "PublishedFileId.txt");
             string id = File.Exists(idFile) ? File.ReadAllText(idFile).Trim() : null;
-            SelfTest.Check(!id.NullOrEmpty() && id != "0", $"published: https://steamcommunity.com/sharedfiles/filedetails/?id={id}");
+            if (!SelfTest.Check(!id.NullOrEmpty() && id != "0", $"uploaded: https://steamcommunity.com/sharedfiles/filedetails/?id={id}")) yield break;
+
+            // RimWorld's uploader never sets visibility, and a new item starts private: make it public.
+            UGCUpdateHandle_t handle = SteamUGC.StartItemUpdate(SteamUtils.GetAppID(), new PublishedFileId_t(ulong.Parse(id)));
+            SteamUGC.SetItemVisibility(handle, ERemoteStoragePublishedFileVisibility.k_ERemoteStoragePublishedFileVisibilityPublic);
+            SubmitItemUpdateResult_t? result = null;
+            var call = CallResult<SubmitItemUpdateResult_t>.Create((r, ioFailure) => result = r);
+            call.Set(SteamUGC.SubmitItemUpdate(handle, null));
+            yield return () => result != null;
+            SelfTest.Check(result.Value.m_eResult == EResult.k_EResultOK, $"visibility set to public ({result.Value.m_eResult})");
+            SelfTest.Info($"needs to accept the Workshop legal agreement: {result.Value.m_bUserNeedsToAcceptWorkshopLegalAgreement}");
         }
     }
 }

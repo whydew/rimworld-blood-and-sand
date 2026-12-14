@@ -38,7 +38,7 @@ Core game only is required. Royalty, Ideology, Biotech and Anomaly add content w
 
 ## Install
 
-- **Steam Workshop:** subscribe on the Workshop page (link in the latest release notes).
+- **Steam Workshop:** [subscribe here](https://steamcommunity.com/sharedfiles/filedetails/?id=3856022008).
 - **Manual:** download `BloodAndSand-<version>.zip` from [Releases](https://github.com/whydew/rimworld-blood-and-sand/releases) and extract it into `RimWorld/Mods`.
 
 Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077); load Blood & Sand after it. Built for RimWorld **1.7**.
