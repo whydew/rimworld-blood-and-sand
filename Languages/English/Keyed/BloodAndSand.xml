@@ -99,4 +99,7 @@
   <BS_EmpirePrisonerHandedOver>Handed {0} over to {1}'s arena as a gladiator.</BS_EmpirePrisonerHandedOver>
   <BS_EmpireSeizedLabel>Taken by the Empire: {0}</BS_EmpireSeizedLabel>
   <BS_EmpireSeizedText>Because you did not meet {0}'s demand, Imperial agents seized {1} and carried them off to fight in the arena at {2}.</BS_EmpireSeizedText>
+
+  <BS_CultistTeleportLabel>Cultist teleport: {0}</BS_CultistTeleportLabel>
+  <BS_CultistTeleportText>With a crack of dark psychic energy, {PAWN_labelShort} vanished in a skip-flash.\n\nCultists working with {FACTION_name} tore {PAWN_objective} across the rim straight into the arena at {SETTLEMENT_label}.\n\n{PAWN_labelShort} is still one of yours. Win enough bouts there and the host may set {PAWN_objective} free.</BS_CultistTeleportText>
 </LanguageData>

@@ -108,8 +108,9 @@ namespace BloodAndSand
             "precept" => PreceptScript(),
             "abduction" => AbductionTest(),
             "empire" => EmpireTest(),
+            "cultist" => CultistTest(),
             "all" => Layouts().Concat(NaturalBout()).Concat(Tournament()).Concat(TeamLoss()).Concat(AlliesScript()).Concat(PreceptScript()).Concat(Beasts()).Concat(RenownTest())
-                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()),
+                .Concat(GrandTournament()).Concat(CaptivityScript()).Concat(TotalDefeat()).Concat(AbductionTest()).Concat(EmpireTest()).Concat(CultistTest()),
             _ => Unknown(mode),
         };
 
